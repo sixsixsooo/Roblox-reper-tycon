@@ -37,6 +37,7 @@ local showTokens = {}
 local studioTracks = {}
 local studioVotes = {}
 local queryTimes = {}
+local studioOffline = false
 
 local function notice(player, message)
     noticeEvent:FireClient(player, message)
@@ -386,6 +387,11 @@ query.OnServerInvoke = function(player, request, id)
         return getTrack(id)
     elseif request == "top" then
         local result = {}
+        if studioOffline then
+            for _, track in pairs(studioTracks) do table.insert(result, safeTrack(track)) end
+            table.sort(result, function(a, b) return a.score > b.score end)
+            return result
+        end
         local ok, pages = pcall(function() return rankingStore:GetSortedAsync(false, 20) end)
         if not ok and RunService:IsStudio() then
             for _, track in pairs(studioTracks) do table.insert(result, safeTrack(track)) end
@@ -442,6 +448,9 @@ local function onPlayerAdded(player)
         if not plot.ownerId then plotIndex = index break end
     end
     local volatile = not ok and RunService:IsStudio()
+    if volatile and string.find(tostring(data), "Studio access to APIs is not allowed", 1, true) then
+        studioOffline = true
+    end
     sessions[player] = { profile = normalizeProfile(ok and data or nil), plotIndex = plotIndex, bonus = 0, vip = false, loaded = ok or volatile, volatile = volatile, showTrackId = nil }
     if volatile then notice(player, "Studio test data resets when Play stops") end
     if Config.VIP_PASS_ID > 0 then
@@ -518,6 +527,15 @@ MarketplaceService.ProcessReceipt = function(receipt)
     local player = Players:GetPlayerByUserId(receipt.PlayerId)
     local session = player and sessions[player]
     if not session or not session.loaded then return Enum.ProductPurchaseDecision.NotProcessedYet end
+    if session.volatile and RunService:IsStudio() then
+        if not table.find(session.profile.receipts, receipt.PurchaseId) then
+            session.profile.cash = math.min(1e15, session.profile.cash + Config.CASH_PRODUCT_AMOUNT)
+            table.insert(session.profile.receipts, receipt.PurchaseId)
+            pushState(player)
+            notice(player, "$" .. Config.CASH_PRODUCT_AMOUNT .. " added for this Studio test!")
+        end
+        return Enum.ProductPurchaseDecision.PurchaseGranted
+    end
     while session.persistBusy do task.wait() end
     session.persistBusy = true
     local added = false
