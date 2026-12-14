@@ -141,6 +141,8 @@ end
 local function saveProfile(player)
     local session = sessions[player]
     if not session or not session.loaded or session.volatile then return end
+    while session.persistBusy do task.wait() end
+    session.persistBusy = true
     local profile = session.profile
     local data = {
         cash = math.floor(profile.cash), fame = math.floor(profile.fame),
@@ -150,6 +152,7 @@ local function saveProfile(player)
     local ok, err = pcall(function()
         profilesStore:UpdateAsync(tostring(player.UserId), function() return data end)
     end)
+    session.persistBusy = false
     if not ok then warn("Profile save failed", player.UserId, err) end
 end
 
@@ -515,6 +518,8 @@ MarketplaceService.ProcessReceipt = function(receipt)
     local player = Players:GetPlayerByUserId(receipt.PlayerId)
     local session = player and sessions[player]
     if not session or not session.loaded then return Enum.ProductPurchaseDecision.NotProcessedYet end
+    while session.persistBusy do task.wait() end
+    session.persistBusy = true
     local added = false
     local ok, updated = pcall(function()
         return profilesStore:UpdateAsync(tostring(receipt.PlayerId), function(old)
@@ -528,9 +533,13 @@ MarketplaceService.ProcessReceipt = function(receipt)
             return profile
         end)
     end)
-    if not ok or not updated then return Enum.ProductPurchaseDecision.NotProcessedYet end
+    if not ok or not updated then
+        session.persistBusy = false
+        return Enum.ProductPurchaseDecision.NotProcessedYet
+    end
     session.profile.receipts = updated.receipts
     session.profile.cash = math.max(session.profile.cash + (added and Config.CASH_PRODUCT_AMOUNT or 0), updated.cash)
+    session.persistBusy = false
     pushState(player)
     if added then notice(player, "$" .. Config.CASH_PRODUCT_AMOUNT .. " added to your studio!") end
     return Enum.ProductPurchaseDecision.PurchaseGranted

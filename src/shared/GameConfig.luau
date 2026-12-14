@@ -14,9 +14,9 @@ Config.MAX_TRACKS = 3
 Config.TRACK_STEPS = 16
 Config.TRACK_LANES = 4
 Config.TRACK_BONUS_CAP = 0.5
-Config.VIP_PASS_ID = 0 -- Set to the Game Pass ID from this experience.
+Config.VIP_PASS_ID = 2120725656
 Config.VIP_INCOME_MULTIPLIER = 1.25
-Config.CASH_PRODUCT_ID = 0 -- Set to the Developer Product ID from this experience.
+Config.CASH_PRODUCT_ID = 3745753219
 Config.CASH_PRODUCT_AMOUNT = 10000
 
 return Config

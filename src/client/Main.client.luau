@@ -16,6 +16,7 @@ local currentState = nil
 local currentTab = "TYCOON"
 local pattern = {}
 local bpm = 120
+local draftTitle = ""
 local playbackToken = 0
 local selectedTrack = nil
 local samplePlayers = {}
@@ -217,11 +218,14 @@ local function renderEditor()
     titleBox.BackgroundColor3 = palette.card
     titleBox.TextColor3 = palette.white
     titleBox.PlaceholderText = "Name your track"
-    titleBox.Text = ""
+    titleBox.Text = draftTitle
     titleBox.TextSize = 17
     titleBox.Font = Enum.Font.Gotham
     titleBox.ClearTextOnFocus = false
     titleBox.Parent = body
+    titleBox:GetPropertyChangedSignal("Text"):Connect(function()
+        draftTitle = titleBox.Text
+    end)
     corner(titleBox)
     local grid = frame(body, "Grid", UDim2.new(1, -32, 0, 188), UDim2.fromOffset(16, 96), palette.background)
     for lane = 1, Config.TRACK_LANES do
@@ -296,12 +300,16 @@ local function renderTrackList(which)
             showNotice("Now playing: " .. track.title)
         end)
         if which == "mine" then
-            button(row, currentState and currentState.activeTrackId == track.id and "BONUS ON" or "USE BONUS", UDim2.fromOffset(110, 31), UDim2.fromOffset(114, 66), palette.green, function()
+            local bonusButton = button(row, currentState and currentState.activeTrackId == track.id and "BONUS ON" or "USE BONUS", UDim2.fromOffset(110, 31), UDim2.fromOffset(114, 66), palette.green, function()
                 action:FireServer("activate", track.id)
             end)
-            button(row, currentState and currentState.showTrackId == track.id and "ON AIR" or "PERFORM", UDim2.fromOffset(118, 31), UDim2.fromOffset(232, 66), palette.red, function()
+            bonusButton.Name = "BonusButton"
+            bonusButton:SetAttribute("TrackId", track.id)
+            local performButton = button(row, currentState and currentState.showTrackId == track.id and "ON AIR" or "PERFORM", UDim2.fromOffset(118, 31), UDim2.fromOffset(232, 66), palette.red, function()
                 action:FireServer("perform", track.id)
             end)
+            performButton.Name = "PerformButton"
+            performButton:SetAttribute("TrackId", track.id)
         end
     end
     if which == "top" then
@@ -323,14 +331,15 @@ local function renderShop()
     local vip = frame(body, "VIP", UDim2.new(1, -32, 0, 100), UDim2.fromOffset(16, 91), palette.card)
     text(vip, "VIP STUDIO", UDim2.new(1, -155, 0, 35), UDim2.fromOffset(15, 8), 19)
     text(vip, "+25% cash income • one-time pass", UDim2.new(1, -155, 0, 44), UDim2.fromOffset(15, 43), 14, palette.muted)
-    button(vip, currentState and currentState.vip and "ACTIVE" or "VIEW PASS", UDim2.fromOffset(127, 48), UDim2.new(1, -143, 0, 25), palette.accent, function()
+    button(vip, currentState and currentState.vip and "ACTIVE" or "VIEW PRICE", UDim2.fromOffset(127, 48), UDim2.new(1, -143, 0, 25), palette.accent, function()
+        if currentState and currentState.vip then return end
         if Config.VIP_PASS_ID > 0 then MarketplaceService:PromptGamePassPurchase(player, Config.VIP_PASS_ID)
         else showNotice("Pass is not configured yet") end
     end)
     local cashPack = frame(body, "CashPack", UDim2.new(1, -32, 0, 100), UDim2.fromOffset(16, 203), palette.card)
     text(cashPack, "$10,000 CASH", UDim2.new(1, -155, 0, 35), UDim2.fromOffset(15, 8), 19)
     text(cashPack, "Instant studio cash • repeatable product", UDim2.new(1, -155, 0, 44), UDim2.fromOffset(15, 43), 14, palette.muted)
-    button(cashPack, "VIEW PACK", UDim2.fromOffset(127, 48), UDim2.new(1, -143, 0, 25), palette.green, function()
+    button(cashPack, "VIEW PRICE", UDim2.fromOffset(127, 48), UDim2.new(1, -143, 0, 25), palette.green, function()
         if Config.CASH_PRODUCT_ID > 0 then MarketplaceService:PromptProductPurchase(player, Config.CASH_PRODUCT_ID)
         else showNotice("Product is not configured yet") end
     end)
@@ -364,6 +373,19 @@ stateEvent.OnClientEvent:Connect(function(state)
     fameLabel.Text = "★ " .. shortNumber(state.fame)
     incomeLabel.Text = "+$" .. shortNumber(state.income) .. "/s"
     if currentTab == "TYCOON" and (not previous or previous.income ~= state.income) then renderTycoon() end
+    if currentTab == "MY TRACKS" and previous and (previous.showTrackId ~= state.showTrackId or previous.activeTrackId ~= state.activeTrackId) then
+        for _, child in ipairs(body:GetDescendants()) do
+            if child:IsA("TextButton") then
+                if child.Name == "PerformButton" then
+                    child.Text = child:GetAttribute("TrackId") == state.showTrackId and "ON AIR" or "PERFORM"
+                elseif child.Name == "BonusButton" then
+                    child.Text = child:GetAttribute("TrackId") == state.activeTrackId and "BONUS ON" or "USE BONUS"
+                end
+            end
+        end
+    elseif currentTab == "SHOP" and previous and previous.vip ~= state.vip then
+        renderShop()
+    end
 end)
 noticeEvent.OnClientEvent:Connect(showNotice)
 
