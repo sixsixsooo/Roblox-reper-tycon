@@ -18,7 +18,8 @@ Config.PRODUCTION_UNIVERSE_ID = 10787510723
 Config.STAGING_UNIVERSE_ID = 10787527407
 Config.IS_PRODUCTION = game.GameId == Config.PRODUCTION_UNIVERSE_ID
 Config.IS_STAGING = game.GameId == Config.STAGING_UNIVERSE_ID
-Config.VIP_PASS_ID = (Config.IS_PRODUCTION and 2120725656) or (Config.IS_STAGING and 3745981663) or 0
+-- Staging has no game pass yet. Keep VIP unavailable there until a real pass ID is configured.
+Config.VIP_PASS_ID = (Config.IS_PRODUCTION and 2120725656) or 0
 Config.VIP_INCOME_MULTIPLIER = 1.25
 Config.CASH_PRODUCT_ID = (Config.IS_PRODUCTION and 3745753219) or (Config.IS_STAGING and 3745979160) or 0
 Config.CASH_PRODUCT_AMOUNT = 10000
