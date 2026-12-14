@@ -1,0 +1,6 @@
+# Generated places and local editor files
+*.rbxl
+*.rbxlx
+.vscode/
+.idea/
+*.log
