@@ -331,7 +331,7 @@ local function renderShop()
     local vip = frame(body, "VIP", UDim2.new(1, -32, 0, 100), UDim2.fromOffset(16, 91), palette.card)
     text(vip, "VIP STUDIO", UDim2.new(1, -155, 0, 35), UDim2.fromOffset(15, 8), 19)
     text(vip, "+25% cash income • one-time pass", UDim2.new(1, -155, 0, 44), UDim2.fromOffset(15, 43), 14, palette.muted)
-    button(vip, currentState and currentState.vip and "ACTIVE" or "VIEW PRICE", UDim2.fromOffset(127, 48), UDim2.new(1, -143, 0, 25), palette.accent, function()
+    button(vip, currentState and currentState.vip and "ACTIVE" or (Config.VIP_PASS_ID > 0 and "VIEW PRICE" or "UNAVAILABLE"), UDim2.fromOffset(127, 48), UDim2.new(1, -143, 0, 25), palette.accent, function()
         if currentState and currentState.vip then return end
         if Config.VIP_PASS_ID > 0 then MarketplaceService:PromptGamePassPurchase(player, Config.VIP_PASS_ID)
         else showNotice("Pass is not configured yet") end
