@@ -333,7 +333,11 @@ local function renderShop()
     text(vip, "+25% cash income • one-time pass", UDim2.new(1, -155, 0, 44), UDim2.fromOffset(15, 43), 14, palette.muted)
     button(vip, currentState and currentState.vip and "ACTIVE" or (Config.VIP_PASS_ID > 0 and "VIEW PRICE" or "UNAVAILABLE"), UDim2.fromOffset(127, 48), UDim2.new(1, -143, 0, 25), palette.accent, function()
         if currentState and currentState.vip then return end
-        if Config.VIP_PASS_ID > 0 then MarketplaceService:PromptGamePassPurchase(player, Config.VIP_PASS_ID)
+        if Config.VIP_PASS_ID > 0 then
+            local ok, err = pcall(function()
+                MarketplaceService:PromptGamePassPurchase(player, Config.VIP_PASS_ID)
+            end)
+            if not ok then showNotice("VIP purchase unavailable; check Output") warn("VIP purchase prompt failed", err) end
         else showNotice("Pass is not configured yet") end
     end)
     local cashPack = frame(body, "CashPack", UDim2.new(1, -32, 0, 100), UDim2.fromOffset(16, 203), palette.card)

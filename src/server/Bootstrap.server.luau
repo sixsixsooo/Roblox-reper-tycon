@@ -457,6 +457,7 @@ local function onPlayerAdded(player)
         local passOk, ownsPass = pcall(function()
             return MarketplaceService:UserOwnsGamePassAsync(player.UserId, Config.VIP_PASS_ID)
         end)
+        if not passOk then warn("VIP ownership check failed", player.UserId, ownsPass) end
         sessions[player].vip = passOk and ownsPass or false
     end
     if plotIndex then
@@ -509,13 +510,21 @@ game:BindToClose(function()
     for player in pairs(sessions) do saveProfile(player) end
 end)
 
-MarketplaceService.PromptGamePassPurchaseFinished:Connect(function(player, passId)
+MarketplaceService.PromptGamePassPurchaseFinished:Connect(function(player, passId, purchaseSuccess)
     if passId ~= Config.VIP_PASS_ID or Config.VIP_PASS_ID == 0 then return end
     local session = sessions[player]
     if not session then return end
+    if not purchaseSuccess then return end
+    if RunService:IsStudio() then
+        session.vip = true
+        pushState(player)
+        notice(player, "VIP active for this Studio test!")
+        return
+    end
     local ok, owns = pcall(function()
         return MarketplaceService:UserOwnsGamePassAsync(player.UserId, passId)
     end)
+    if not ok then warn("VIP ownership check failed after purchase", player.UserId, owns) end
     session.vip = ok and owns or false
     pushState(player)
 end)
