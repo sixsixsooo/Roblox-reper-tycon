@@ -1,573 +1,356 @@
 local Players = game:GetService("Players")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local DataStoreService = game:GetService("DataStoreService")
-local TextService = game:GetService("TextService")
-local MarketplaceService = game:GetService("MarketplaceService")
-local RunService = game:GetService("RunService")
+local RS = game:GetService("ReplicatedStorage")
+local Run = game:GetService("RunService")
+local Market = game:GetService("MarketplaceService")
+local C = require(RS.GameConfig)
+local Map = require(script.Parent.MapBuilder)
+local T = require(script.Parent.TycoonService)
+local E = require(script.Parent.EconomyService)
+local Data = require(script.Parent.DataService)
+local Chart = require(script.Parent.ChartService)
+local Inventory = require(script.Parent.InventoryService)
+local Live = require(script.Parent.LiveService)
 
-local Config = require(ReplicatedStorage.GameConfig)
-local SoundLibrary = require(ReplicatedStorage.SoundLibrary)
-local World = require(script.Parent.World)
-
-local profilesStore = DataStoreService:GetDataStore("RapperProfiles_v1")
-local tracksStore = DataStoreService:GetDataStore("RapperTracks_v1")
-local votesStore = DataStoreService:GetDataStore("RapperVotes_v1")
-local rankingStore = DataStoreService:GetOrderedDataStore("RapperTrackRanking_v1")
-
-local remotes = Instance.new("Folder")
-remotes.Name = "RapperRemotes"
-remotes.Parent = ReplicatedStorage
-local action = Instance.new("RemoteEvent")
-action.Name = "Action"
-action.Parent = remotes
-local stateEvent = Instance.new("RemoteEvent")
-stateEvent.Name = "State"
-stateEvent.Parent = remotes
-local noticeEvent = Instance.new("RemoteEvent")
-noticeEvent.Name = "Notice"
-noticeEvent.Parent = remotes
-local query = Instance.new("RemoteFunction")
-query.Name = "Query"
-query.Parent = remotes
-
-local sessions = {}
-local listenStarted = {}
-local stageSounds = {}
-local showTokens = {}
-local studioTracks = {}
-local studioVotes = {}
-local queryTimes = {}
-local studioOffline = false
-
-local function notice(player, message)
-    noticeEvent:FireClient(player, message)
+local function make(class, name, parent)
+    local obj = Instance.new(class)
+    obj.Name = name
+    obj.Parent = parent
+    return obj
 end
+local remotes = make("Folder", "RapperRemotes", nil)
+local action = make("RemoteEvent", "Action", remotes)
+local state = make("RemoteEvent", "State", remotes)
+local notice = make("RemoteEvent", "Notice", remotes)
+local query = make("RemoteFunction", "Query", remotes)
+make("SoundGroup", "RapMusic", game:GetService("SoundService"))
+local city = Map.build(workspace, game:GetService("Lighting"))
+Live.setup(city.plots)
+local sessions, joining = {}, {}
+local shutdown = false
 
-local function newProfile()
-    return { cash = 100, fame = 0, owned = {}, trackIds = {}, activeTrackId = nil, receipts = {} }
-end
-
-local function normalizeProfile(data)
-    if type(data) ~= "table" then return newProfile() end
-    local profile = newProfile()
-    profile.cash = math.clamp(tonumber(data.cash) or 100, 0, 1e15)
-    profile.fame = math.clamp(tonumber(data.fame) or 0, 0, 1e12)
-    if type(data.owned) == "table" then
-        for _, upgrade in ipairs(Config.UPGRADES) do
-            profile.owned[upgrade.id] = data.owned[upgrade.id] == true
+local function snapshot(s)
+    local p = s.profile
+    local buildReward
+    for i, item in ipairs(C.UPGRADES) do
+        if item == s.nextItem then
+            s.nextIndex = i
+        end
+        if not buildReward and item.complete and p.owned[item.id] and not p.milestones[tostring(item.stage)] then
+            buildReward = item.stage
         end
     end
-    if type(data.trackIds) == "table" then
-        for _, id in ipairs(data.trackIds) do
-            if type(id) == "string" and #id < 80 and #profile.trackIds < Config.MAX_TRACKS then
-                table.insert(profile.trackIds, id)
-            end
-        end
-    end
-    if type(data.activeTrackId) == "string" and table.find(profile.trackIds, data.activeTrackId) then
-        profile.activeTrackId = data.activeTrackId
-    end
-    if type(data.receipts) == "table" then
-        for _, receiptId in ipairs(data.receipts) do
-            if type(receiptId) == "string" and #receiptId < 100 and #profile.receipts < 100 then
-                table.insert(profile.receipts, receiptId)
-            end
-        end
-    end
-    return profile
-end
-
-local function income(profile)
-    local total = Config.BASE_INCOME
-    for _, upgrade in ipairs(Config.UPGRADES) do
-        if profile.owned[upgrade.id] then total += upgrade.income end
-    end
-    return total
-end
-
-local function safeTrack(track)
-    if type(track) ~= "table" then return nil end
     return {
-        id = track.id,
-        authorId = track.authorId,
-        authorName = track.authorName,
-        title = track.title,
-        pattern = track.pattern,
-        bpm = track.bpm,
-        voteCount = track.voteCount or 0,
-        voteSum = track.voteSum or 0,
-        score = track.score or 0,
+        cash = math.floor(p.cash),
+        pending = math.floor(p.pending),
+        income = s.income,
+        fame = s.fans,
+        count = s.count,
+        level = s.level,
+        nextIndex = s.nextItem and s.nextIndex or 0,
+        tracks = #p.trackIds,
+        plotIndex = s.plot.index,
+        vip = s.vip,
+        showTrackId = s.showTrackId,
+        volatile = s.volatile,
+        hype = s.hype,
+        ratings = s.ratings,
+        bonus = s.bonus,
+        fanBonus = s.fanBonus,
+        promoted = s.promoted,
+        inventory = s.inventory,
+        equipped = p.equipped,
+        gearCount = s.gearCount,
+        rare = s.rare,
+        baseRare = s.baseRare,
+        gearBonus = s.gearBonus,
+        claims = p.claims,
+        buildReward = buildReward,
+        waitSeconds = math.max(0, math.ceil(C.DROP_SECONDS * (p.claims + 1) - p.playSeconds)),
     }
 end
-
-local function getTrack(id)
-    if type(id) ~= "string" or #id > 80 then return nil end
-    if studioTracks[id] then return safeTrack(studioTracks[id]) end
-    local ok, track = pcall(function() return tracksStore:GetAsync(id) end)
-    if ok then return safeTrack(track) end
-    warn("Track load failed", id, track)
-    return nil
+local function push(s, tickOnly)
+    if s.closing then
+        return
+    end
+    if not tickOnly then
+        Inventory.refresh(s)
+        E.refresh(s)
+        s.player:SetAttribute("Cash", math.floor(s.profile.cash))
+        s.player:SetAttribute("Income", s.income)
+        s.player:SetAttribute("Fame", s.fans)
+        s.player:SetAttribute("Hype", s.hype)
+    end
+    T.refresh(s)
+    if tickOnly then
+        state:FireClient(
+            s.player,
+            {
+                pending = math.floor(s.profile.pending),
+                waitSeconds = math.max(
+                    0,
+                    math.ceil(C.DROP_SECONDS * (s.profile.claims + 1) - s.profile.playSeconds)
+                ),
+            }
+        )
+    else
+        state:FireClient(s.player, snapshot(s))
+    end
 end
 
-local function trackBonus(track)
-    if not track or track.voteCount < 3 then return 0 end
-    return math.min(Config.TRACK_BONUS_CAP, math.max(0, track.score - 2) * 0.18)
+local function updateHype(s)
+    local ok, err = pcall(Chart.refresh, s)
+    if not ok then
+        warn("HYPE refresh failed", err)
+    end
+    if not s.closing then
+        push(s)
+    end
+end
+local function vip(s)
+    if C.VIP_PASS_ID <= 0 then
+        return
+    end
+    local ok, owns = pcall(Market.UserOwnsGamePassAsync, Market, s.player.UserId, C.VIP_PASS_ID)
+    if ok and not s.closing then
+        s.vip = owns or s.studioVIP == true
+        push(s)
+    elseif not ok then
+        warn("VIP ownership unavailable", owns)
+    end
 end
 
-local function refreshBonus(player)
-    local session = sessions[player]
-    if not session then return end
-    local id = session.profile.activeTrackId
-    session.bonus = id and trackBonus(getTrack(id)) or 0
-end
-
-local function pushState(player)
-    local session = sessions[player]
-    if not session then return end
-    local profile = session.profile
-    player:SetAttribute("Cash", math.floor(profile.cash))
-    player:SetAttribute("Fame", math.floor(profile.fame))
-    local effectiveIncome = income(profile) * (1 + session.bonus) * (session.vip and Config.VIP_INCOME_MULTIPLIER or 1)
-    player:SetAttribute("Income", effectiveIncome)
-    player:SetAttribute("TrackBonus", session.bonus)
-    stateEvent:FireClient(player, {
-        cash = math.floor(profile.cash), fame = math.floor(profile.fame),
-        income = effectiveIncome, trackBonus = session.bonus, vip = session.vip,
-        owned = profile.owned, trackIds = profile.trackIds,
-        activeTrackId = profile.activeTrackId, plotIndex = session.plotIndex,
-        showTrackId = session.showTrackId,
-    })
-end
-
-local function saveProfile(player)
-    local session = sessions[player]
-    if not session or not session.loaded or session.volatile then return end
-    while session.persistBusy do task.wait() end
-    session.persistBusy = true
-    local profile = session.profile
-    local data = {
-        cash = math.floor(profile.cash), fame = math.floor(profile.fame),
-        owned = profile.owned, trackIds = profile.trackIds,
-        activeTrackId = profile.activeTrackId, receipts = profile.receipts,
-    }
-    local ok, err = pcall(function()
-        profilesStore:UpdateAsync(tostring(player.UserId), function() return data end)
-    end)
-    session.persistBusy = false
-    if not ok then warn("Profile save failed", player.UserId, err) end
-end
-
-local function buyUpgrade(player, upgradeId, plotIndex)
-    local session = sessions[player]
-    if not session or not plotIndex or session.plotIndex ~= plotIndex then return end
-    local profile = session.profile
-    for _, upgrade in ipairs(Config.UPGRADES) do
-        if upgrade.id == upgradeId then
-            if profile.owned[upgradeId] then notice(player, "Already owned") return end
-            if profile.cash < upgrade.price then notice(player, "Need more cash") return end
-            profile.cash -= upgrade.price
-            profile.fame += upgrade.fame
-            profile.owned[upgradeId] = true
-            World.SetUpgrades(plotIndex, profile.owned)
-            notice(player, "Unlocked " .. upgrade.name .. "!")
-            pushState(player)
-            return
+local function join(player)
+    if shutdown or joining[player] or sessions[player] then
+        return
+    end
+    local plot
+    for _, candidate in ipairs(city.plots) do
+        if not candidate.owner and not candidate.reserved then
+            plot = candidate
+            break
         end
     end
-end
-
-World.Build(function(player, plotIndex, upgradeId)
-    buyUpgrade(player, upgradeId, plotIndex)
-end)
-
-for index, plot in ipairs(World.GetPlots()) do
-    local source = Instance.new("Part")
-    source.Name = "LiveBeatSource"
-    source.Size = Vector3.new(1, 1, 1)
-    source.Position = plot.origin + Vector3.new(0, 5, 0)
-    source.Anchored = true
-    source.Transparency = 1
-    source.CanCollide = false
-    source.Parent = plot.model
-    stageSounds[index] = {}
-    for lane, sample in ipairs(SoundLibrary) do
-        local sound = Instance.new("Sound")
-        sound.Name = sample.name
-        sound.SoundId = sample.id > 0 and ("rbxassetid://" .. sample.id) or ""
-        sound.Volume = 0.55
-        sound.RollOffMinDistance = 8
-        sound.RollOffMaxDistance = 75
-        sound.RollOffMode = Enum.RollOffMode.InverseTapered
-        sound.Parent = source
-        stageSounds[index][lane] = sound
+    if not plot then
+        player:Kick("All eight studios are occupied. Please join another server.")
+        return
     end
-end
-
-local function stopShow(player)
-    local session = sessions[player]
-    if not session or not session.plotIndex then return end
-    local plotIndex = session.plotIndex
-    showTokens[plotIndex] = (showTokens[plotIndex] or 0) + 1
-    for _, sound in ipairs(stageSounds[plotIndex]) do sound:Stop() end
-    session.showTrackId = nil
-    pushState(player)
-end
-
-local function startShow(player, trackId)
-    local session = sessions[player]
-    if not session or not session.plotIndex then return end
-    if not table.find(session.profile.trackIds, trackId) then return end
-    if session.lastShowAt and os.clock() - session.lastShowAt < 3 then return end
-    local track = getTrack(trackId)
-    if not track or track.authorId ~= player.UserId then return end
-    local plotIndex = session.plotIndex
-    stopShow(player)
-    session.lastShowAt = os.clock()
-    session.showTrackId = trackId
-    showTokens[plotIndex] = (showTokens[plotIndex] or 0) + 1
-    local token = showTokens[plotIndex]
-    pushState(player)
-    notice(player, "Your beat is live. Invite friends to your studio!")
-    task.spawn(function()
-        local step = 1
-        while showTokens[plotIndex] == token and sessions[player] == session do
-            for lane = 1, Config.TRACK_LANES do
-                if track.pattern[lane] and track.pattern[lane][step] and SoundLibrary[lane].id > 0 then
-                    local sound = stageSounds[plotIndex][lane]
-                    sound.TimePosition = 0
-                    sound:Play()
-                end
-            end
-            step = step % Config.TRACK_STEPS + 1
-            task.wait(60 / track.bpm / 4)
+    joining[player] = true
+    plot.reserved = true
+    player.RespawnLocation = city.spawn
+    local s = Data.open(player)
+    plot.reserved = nil
+    if not s or player.Parent ~= Players or shutdown then
+        if s then
+            Data.save(s, true)
+        elseif player.Parent == Players then
+            player:Kick("Your save is unavailable or still open. Rejoin shortly.")
+        end
+        joining[player] = nil
+        return
+    end
+    joining[player] = nil
+    sessions[player] = s
+    s.heard = {}
+    s.offered = {}
+    s.notify = function(message)
+        if not s.closing then
+            notice:FireClient(player, message)
+        end
+    end
+    s.push = function()
+        push(s)
+    end
+    Inventory.refresh(s)
+    E.refresh(s)
+    T.claim(s, plot)
+    push(s)
+    task.spawn(updateHype, s)
+    task.spawn(vip, s)
+    player.CharacterAdded:Connect(function(char)
+        if char:WaitForChild("HumanoidRootPart", 8) and not s.closing then
+            T.travel(s, "Home")
         end
     end)
 end
-
-local function validPattern(pattern)
-    if type(pattern) ~= "table" or #pattern ~= Config.TRACK_LANES then return false end
-    local hits = 0
-    for lane = 1, Config.TRACK_LANES do
-        if type(pattern[lane]) ~= "table" or #pattern[lane] ~= Config.TRACK_STEPS then return false end
-        for step = 1, Config.TRACK_STEPS do
-            if type(pattern[lane][step]) ~= "boolean" then return false end
-            if pattern[lane][step] then hits += 1 end
-        end
-    end
-    return hits >= 4 and hits <= 48
-end
-
-local function submitTrack(player, data)
-    local session = sessions[player]
-    if not session or not session.loaded then notice(player, "Saving is unavailable right now") return end
-    if session.lastPublishAt and os.clock() - session.lastPublishAt < 30 then
-        notice(player, "Wait before publishing another track")
+local function leave(player)
+    local s = sessions[player]
+    if not s or s.closing then
         return
     end
-    local profile = session.profile
-    if #profile.trackIds >= Config.MAX_TRACKS then notice(player, "Track slots are full") return end
-    if type(data) ~= "table" or not validPattern(data.pattern) then notice(player, "Add at least 4 notes") return end
-    local bpm = math.floor(tonumber(data.bpm) or 0)
-    if bpm < 70 or bpm > 180 then notice(player, "Invalid tempo") return end
-    local rawTitle = type(data.title) == "string" and data.title:sub(1, 40) or ""
-    if rawTitle:match("^%s*$") then rawTitle = "Untitled Beat" end
-    local filteredTitle
-    local filterOk = pcall(function()
-        filteredTitle = TextService:FilterStringAsync(rawTitle, player.UserId):GetNonChatStringForBroadcastAsync()
-    end)
-    if not filterOk and RunService:IsStudio() then
-        filteredTitle = "Studio Beat"
-        filterOk = true
+    s.closing = true
+    Live.stop(s)
+    while s.busy or s.receiving do
+        task.wait()
     end
-    if not filterOk or not filteredTitle or filteredTitle:match("^%s*$") then
-        notice(player, "Title could not be approved")
-        return
-    end
-    local id = tostring(player.UserId) .. "_" .. tostring(DateTime.now().UnixTimestampMillis) .. "_" .. tostring(math.random(1000, 9999))
-    local track = {
-        id = id, authorId = player.UserId, authorName = player.DisplayName,
-        title = filteredTitle, pattern = data.pattern, bpm = bpm,
-        voteCount = 0, voteSum = 0, score = 0,
-    }
-    local ok, err = true, nil
-    if session.volatile then
-        studioTracks[id] = track
-    else
-        ok, err = pcall(function()
-            tracksStore:SetAsync(id, track)
-            rankingStore:SetAsync(id, 0)
-        end)
-    end
-    if not ok then warn("Track publish failed", err) notice(player, "Could not publish track") return end
-    table.insert(profile.trackIds, id)
-    session.lastPublishAt = os.clock()
-    profile.activeTrackId = id
-    session.bonus = 0
-    pushState(player)
-    notice(player, "Track published!")
-end
-
-local function listenToTrack(player, id)
-    local track = getTrack(id)
-    if not track then return end
-    listenStarted[player] = { id = id, at = os.clock() }
-end
-
-local function voteTrack(player, id, stars)
-    local listening = listenStarted[player]
-    if not listening or listening.id ~= id or os.clock() - listening.at < 8 then
-        notice(player, "Listen for 8 seconds before rating")
-        return
-    end
-    if type(stars) ~= "number" or stars % 1 ~= 0 or stars < 1 or stars > 5 then return end
-    local track = getTrack(id)
-    if not track or track.authorId == player.UserId then notice(player, "You cannot rate your own track") return end
-    local voteKey = id .. ":" .. player.UserId
-    local alreadyVoted = false
-    local voteOk = true
-    if studioTracks[id] then
-        alreadyVoted = studioVotes[voteKey] ~= nil
-        if not alreadyVoted then studioVotes[voteKey] = stars end
-    else
-        voteOk = pcall(function()
-            votesStore:UpdateAsync(voteKey, function(old)
-                if old then alreadyVoted = true return old end
-                return stars
-            end)
-        end)
-    end
-    if not voteOk then notice(player, "Rating is unavailable right now") return end
-    if alreadyVoted then notice(player, "You already rated this track") return end
-    local updated
-    local function applyVote(old)
-        if type(old) ~= "table" then return nil end
-        old.voteCount = (old.voteCount or 0) + 1
-        old.voteSum = (old.voteSum or 0) + stars
-        local average = (old.voteSum + 15) / (old.voteCount + 5)
-        old.score = average * math.min(1, old.voteCount / 10)
-        return old
-    end
-    local updateOk, updateErr = true, nil
-    if studioTracks[id] then
-        updated = applyVote(studioTracks[id])
-    else
-        updateOk, updateErr = pcall(function()
-            updated = tracksStore:UpdateAsync(id, applyVote)
-            if updated then rankingStore:SetAsync(id, math.floor(updated.score * 100000)) end
-        end)
-    end
-    if not updateOk then warn("Vote update failed", updateErr) notice(player, "Rating could not be saved") return end
-    listenStarted[player] = nil
-    notice(player, "Rating saved!")
-    for activePlayer, session in pairs(sessions) do
-        if session.profile.activeTrackId == id then
-            session.bonus = trackBonus(updated)
-            pushState(activePlayer)
-        end
-    end
-end
-
-query.OnServerInvoke = function(player, request, id)
-    if request ~= "state" then
-        local now = os.clock()
-        if queryTimes[player] and now - queryTimes[player] < 1 then return nil end
-        queryTimes[player] = now
-    end
-    if request == "state" then
-        local session = sessions[player]
-        if not session then return nil end
-        return {
-            cash = math.floor(session.profile.cash), fame = math.floor(session.profile.fame),
-            income = income(session.profile) * (1 + session.bonus) * (session.vip and Config.VIP_INCOME_MULTIPLIER or 1), trackBonus = session.bonus, vip = session.vip,
-            owned = session.profile.owned, trackIds = session.profile.trackIds,
-            activeTrackId = session.profile.activeTrackId, plotIndex = session.plotIndex,
-            showTrackId = session.showTrackId,
-        }
-    elseif request == "track" then
-        return getTrack(id)
-    elseif request == "top" then
-        local result = {}
-        if studioOffline then
-            for _, track in pairs(studioTracks) do table.insert(result, safeTrack(track)) end
-            table.sort(result, function(a, b) return a.score > b.score end)
-            return result
-        end
-        local ok, pages = pcall(function() return rankingStore:GetSortedAsync(false, 20) end)
-        if not ok and RunService:IsStudio() then
-            for _, track in pairs(studioTracks) do table.insert(result, safeTrack(track)) end
-            table.sort(result, function(a, b) return a.score > b.score end)
-            return result
-        elseif not ok then return result end
-        for _, item in ipairs(pages:GetCurrentPage()) do
-            local track = getTrack(item.key)
-            if track then table.insert(result, track) end
-        end
-        return result
-    elseif request == "mine" then
-        local result = {}
-        local session = sessions[player]
-        if not session then return result end
-        for _, trackId in ipairs(session.profile.trackIds) do
-            local track = getTrack(trackId)
-            if track then table.insert(result, track) end
-        end
-        return result
-    end
-    return nil
-end
-
-action.OnServerEvent:Connect(function(player, request, data)
-    if request == "buy" and type(data) == "string" then
-        local session = sessions[player]
-        if session then buyUpgrade(player, data, session.plotIndex) end
-    elseif request == "publish" then
-        submitTrack(player, data)
-    elseif request == "listen" and type(data) == "string" then
-        listenToTrack(player, data)
-    elseif request == "vote" and type(data) == "table" then
-        voteTrack(player, data.id, data.stars)
-    elseif request == "activate" and type(data) == "string" then
-        local session = sessions[player]
-        if session and table.find(session.profile.trackIds, data) then
-            session.profile.activeTrackId = data
-            refreshBonus(player)
-            pushState(player)
-        end
-    elseif request == "perform" and type(data) == "string" then
-        startShow(player, data)
-    elseif request == "stopShow" then
-        stopShow(player)
-    end
-end)
-
-local function onPlayerAdded(player)
-    local ok, data = pcall(function() return profilesStore:GetAsync(tostring(player.UserId)) end)
-    if not ok then warn("Profile load failed", player.UserId, data) end
-    local plotIndex
-    for index, plot in ipairs(World.GetPlots()) do
-        if not plot.ownerId then plotIndex = index break end
-    end
-    local volatile = not ok and RunService:IsStudio()
-    if volatile and string.find(tostring(data), "Studio access to APIs is not allowed", 1, true) then
-        studioOffline = true
-    end
-    sessions[player] = { profile = normalizeProfile(ok and data or nil), plotIndex = plotIndex, bonus = 0, vip = false, loaded = ok or volatile, volatile = volatile, showTrackId = nil }
-    if volatile then notice(player, "Studio test data resets when Play stops") end
-    if Config.VIP_PASS_ID > 0 then
-        local passOk, ownsPass = pcall(function()
-            return MarketplaceService:UserOwnsGamePassAsync(player.UserId, Config.VIP_PASS_ID)
-        end)
-        if not passOk then warn("VIP ownership check failed", player.UserId, ownsPass) end
-        sessions[player].vip = passOk and ownsPass or false
-    end
-    if plotIndex then
-        World.SetOwner(plotIndex, player)
-        World.SetUpgrades(plotIndex, sessions[player].profile.owned)
-        player.RespawnLocation = World.GetPlots()[plotIndex].spawn
-        if player.Character then player.Character:PivotTo(CFrame.new(World.GetPlots()[plotIndex].origin + Vector3.new(0, 5, 19))) end
-    else
-        notice(player, "All studios are occupied on this server")
-    end
-    refreshBonus(player)
-    pushState(player)
-end
-
-Players.PlayerAdded:Connect(onPlayerAdded)
-for _, player in ipairs(Players:GetPlayers()) do task.spawn(onPlayerAdded, player) end
-Players.PlayerRemoving:Connect(function(player)
-    stopShow(player)
-    saveProfile(player)
-    local session = sessions[player]
-    if session and session.plotIndex then
-        World.SetOwner(session.plotIndex, nil)
-        World.SetUpgrades(session.plotIndex, {})
+    T.release(s)
+    if not Data.save(s, true) then
+        warn("Final save failed", s.key)
     end
     sessions[player] = nil
-    listenStarted[player] = nil
-    queryTimes[player] = nil
-end)
+end
 
-task.spawn(function()
-    while task.wait(1) do
-        for player, session in pairs(sessions) do
-            local profile = session.profile
-            profile.cash = math.min(1e15, profile.cash + income(profile) * (1 + session.bonus) * (session.vip and Config.VIP_INCOME_MULTIPLIER or 1))
-            pushState(player)
+local handlers = {
+    travel = function(s, target)
+        if target == "Home" or target == "Vault" or target == "Plaza" or target == "Build" then
+            T.travel(s, target)
         end
-    end
-end)
-
-task.spawn(function()
-    while task.wait(60) do
-        for player in pairs(sessions) do
-            refreshBonus(player)
-            saveProfile(player)
+    end,
+    publish = Chart.publish,
+    listen = Chart.listen,
+    promote = Chart.promote,
+    unlisten = function(s)
+        s.listening = nil
+    end,
+    vote = function(s, data)
+        local author = Chart.vote(s, data)
+        if author then
+            local a = sessions[Players:GetPlayerByUserId(author)]
+            if a and a.volatile == s.volatile then
+                task.spawn(updateHype, a)
+            end
+            return true
         end
+        return false
+    end,
+    perform = function(s, id)
+        if Chart.valid(id) then
+            Live.start(s, id)
+        end
+    end,
+    stopShow = Live.stop,
+    claim = Inventory.claim,
+    equip = Inventory.equip,
+}
+local cooldown = { publish = 3, promote = 2, listen = 0.55, unlisten = 0.1, travel = 0.6, vote = 1.5, perform = 2 }
+local function ready(s, key, delay)
+    local now = os.clock()
+    if not s or s.closing or (s.timers[key] or 0) > now then
+        return false
     end
-end)
-
-game:BindToClose(function()
-    for player in pairs(sessions) do saveProfile(player) end
-end)
-
-MarketplaceService.PromptGamePassPurchaseFinished:Connect(function(player, passId, purchaseSuccess)
-    if passId ~= Config.VIP_PASS_ID or Config.VIP_PASS_ID == 0 then return end
-    local session = sessions[player]
-    if not session then return end
-    if not purchaseSuccess then return end
-    if RunService:IsStudio() then
-        session.vip = true
-        pushState(player)
-        notice(player, "VIP active for this Studio test!")
+    s.timers[key] = now + delay
+    return true
+end
+action.OnServerEvent:Connect(function(player, op, value)
+    local s = sessions[player]
+    if type(op) ~= "string" or not handlers[op] or not s or s.busy or not ready(s, op, cooldown[op] or 0.4) then
         return
     end
-    local ok, owns = pcall(function()
-        return MarketplaceService:UserOwnsGamePassAsync(player.UserId, passId)
-    end)
-    if not ok then warn("VIP ownership check failed after purchase", player.UserId, owns) end
-    session.vip = ok and owns or false
-    pushState(player)
+    s.busy = true
+    local ok, changed = pcall(handlers[op], s, value)
+    s.busy = false
+    if not ok then
+        warn("Action failed", op, changed)
+        s.notify("Service unavailable. Try again shortly.")
+    end
+    if op ~= "listen" and op ~= "unlisten" then
+        push(s)
+    end
+    if ok and changed == true and not s.closing then
+        Data.save(s, false)
+    end
 end)
+query.OnServerInvoke = function(player, op)
+    local s = sessions[player]
+    if not s or s.closing then
+        return nil
+    end
+    if op == "state" then
+        return if ready(s, "state", 0.35) then snapshot(s) else nil
+    end
+    if s.querying or not ready(s, "query", 0.48) then
+        return nil
+    end
+    s.querying = true
+    local ok, result = pcall(Chart.list, s, op)
+    s.querying = false
+    if ok then
+        return result
+    end
+    warn("Chart lookup failed", result)
+    return nil
+end
 
-MarketplaceService.ProcessReceipt = function(receipt)
-    if receipt.ProductId ~= Config.CASH_PRODUCT_ID or Config.CASH_PRODUCT_ID == 0 then
-        return Enum.ProductPurchaseDecision.NotProcessedYet
+Market.PromptGamePassPurchaseFinished:Connect(function(player, id, success)
+    local s = sessions[player]
+    if not s or not success or id ~= C.VIP_PASS_ID or id == 0 then
+        return
+    end
+    if Run:IsStudio() then
+        s.studioVIP = true
+        s.vip = true
+        push(s)
+    else
+        vip(s)
+    end
+end)
+Market.ProcessReceipt = function(receipt)
+    local retry = Enum.ProductPurchaseDecision.NotProcessedYet
+    if C.CASH_PRODUCT_ID == 0 or receipt.ProductId ~= C.CASH_PRODUCT_ID then
+        return retry
     end
     local player = Players:GetPlayerByUserId(receipt.PlayerId)
-    local session = player and sessions[player]
-    if not session or not session.loaded then return Enum.ProductPurchaseDecision.NotProcessedYet end
-    if session.volatile and RunService:IsStudio() then
-        if not table.find(session.profile.receipts, receipt.PurchaseId) then
-            session.profile.cash = math.min(1e15, session.profile.cash + Config.CASH_PRODUCT_AMOUNT)
-            table.insert(session.profile.receipts, receipt.PurchaseId)
-            pushState(player)
-            notice(player, "$" .. Config.CASH_PRODUCT_AMOUNT .. " added for this Studio test!")
-        end
-        return Enum.ProductPurchaseDecision.PurchaseGranted
+    local s = sessions[player]
+    if not s or s.closing or s.receiving then
+        return retry
     end
-    while session.persistBusy do task.wait() end
-    session.persistBusy = true
-    local added = false
-    local ok, updated = pcall(function()
-        return profilesStore:UpdateAsync(tostring(receipt.PlayerId), function(old)
-            added = false
-            local profile = normalizeProfile(old)
-            if table.find(profile.receipts, receipt.PurchaseId) then return profile end
-            profile.cash = math.min(1e15, profile.cash + Config.CASH_PRODUCT_AMOUNT)
-            table.insert(profile.receipts, receipt.PurchaseId)
-            if #profile.receipts > 100 then table.remove(profile.receipts, 1) end
-            added = true
-            return profile
-        end)
-    end)
-    if not ok or not updated then
-        session.persistBusy = false
-        return Enum.ProductPurchaseDecision.NotProcessedYet
+    s.receiving = true
+    local previous = table.find(s.profile.receipts, receipt.PurchaseId)
+    local ok, saved = pcall(Data.receipt, s, receipt.PurchaseId)
+    s.receiving = false
+    if not ok or not saved then
+        return retry
     end
-    session.profile.receipts = updated.receipts
-    session.profile.cash = math.max(session.profile.cash + (added and Config.CASH_PRODUCT_AMOUNT or 0), updated.cash)
-    session.persistBusy = false
-    pushState(player)
-    if added then notice(player, "$" .. Config.CASH_PRODUCT_AMOUNT .. " added to your studio!") end
+    push(s)
+    if not previous then
+        s.notify("$" .. C.CASH_PRODUCT_AMOUNT .. " added!")
+    end
     return Enum.ProductPurchaseDecision.PurchaseGranted
 end
+
+Players.PlayerAdded:Connect(join)
+Players.PlayerRemoving:Connect(leave)
+for _, p in ipairs(Players:GetPlayers()) do
+    task.spawn(join, p)
+end
+remotes.Parent = RS
+
+local last = os.clock()
+task.spawn(function()
+    local tickCount = 0
+    while not shutdown do
+        task.wait(1)
+        local now = os.clock()
+        local dt = math.min(5, now - last)
+        last = now
+        tickCount += 1
+        local leaders = {}
+        for _, s in pairs(sessions) do
+            if not s.closing then
+                E.tick(s, dt)
+                push(s, true)
+                table.insert(leaders, s)
+                if (tickCount + s.plot.index * 5) % 60 == 0 then
+                    task.spawn(Data.save, s, false)
+                    task.spawn(updateHype, s)
+                    task.spawn(vip, s)
+                end
+            end
+        end
+        table.sort(leaders, function(a, b)
+            return a.fans > b.fans
+        end)
+        for i, row in ipairs(city.rows) do
+            local s = leaders[i]
+            row.Text = "#" .. i .. "   " .. (s and (s.player.DisplayName .. "     " .. s.fans .. " FANS") or "—")
+        end
+    end
+end)
+game:BindToClose(function()
+    shutdown = true
+    for p in pairs(sessions) do
+        task.spawn(leave, p)
+    end
+    while next(sessions) or next(joining) do
+        task.wait(0.1)
+    end
+end)
