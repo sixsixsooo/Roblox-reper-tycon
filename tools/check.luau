@@ -6,6 +6,25 @@ local args = require("@lune/process").args
 local game = if args[1] then roblox.deserializePlace(fs.readFile(args[1])) else roblox.Instance.new("DataModel")
 local world = game:GetService("Workspace")
 local lighting = game:GetService("Lighting")
+local serde = require("@lune/serde")
+local manifest = serde.decode("json", fs.readFile("ASSET_MANIFEST.json"))
+local imported = serde.decode("json", fs.readFile("assets/residence/roblox.json"))
+assert(manifest.version == imported.version, "Blender catalog and imported kit revisions differ")
+assert(not game:GetService("ServerScriptService"):FindFirstChild("ResidenceQA"), "Remove temporary QA scripts before packaging")
+local kit = game:GetService("ServerScriptService"):FindFirstChild("ResidenceKit")
+    or roblox.deserializeModel(fs.readFile("src/server/ResidenceKit.rbxmx"))[1]
+assert(#kit:GetChildren()==65)
+local meshes = {}
+for _, piece in ipairs(kit:GetChildren()) do
+    local sa=piece:FindFirstChildOfClass("SurfaceAppearance")
+    assert(piece:IsA("MeshPart") and piece.MeshId:match("^rbxassetid://%d+$"),piece.Name)
+    assert(sa and sa.NormalMap~="" and sa.ColorMap~="" and sa.MetalnessMap~="" and sa.RoughnessMap~="",piece.Name)
+    assert(piece.MeshId == imported.meshes[piece.Name] and not meshes[piece.MeshId], piece.Name)
+    meshes[piece.MeshId] = true
+    for prop, id in pairs(imported.maps) do assert(sa[prop] == id, piece.Name .. " " .. prop) end
+    local original = manifest.assets[piece.Name]
+    assert((piece.Size - roblox.Vector3.new(unpack(original.size))).Magnitude < .01, piece.Name .. " import size")
+end
 local rng = Random
     or {
         new = function(seed)
@@ -70,7 +89,7 @@ local function use(name)
             else "server/")
         .. name
         .. ".luau"
-    local names = setmetatable({}, {
+    local names = setmetatable({ ResidenceKit=kit, FindFirstChild=function(self,k) return rawget(self,k) end }, {
         __index = function(_, k)
             return k
         end,
@@ -273,6 +292,7 @@ roblox.implementMethod("Instance", "GetPropertyChangedSignal", signal)
 roblox.implementMethod("Instance", "WaitForChild", function(obj, key)
     return obj:FindFirstChild(key)
 end)
+roblox.implementMethod("Workspace", "GetServerTimeNow", os.clock)
 roblox.implementMethod("Sound", "Play", function() end)
 roblox.implementMethod("Sound", "Stop", function() end)
 roblox.implementMethod("ParticleEmitter", "Emit", function() end)
@@ -313,6 +333,104 @@ assert(buyer.profile.cash == 140 and buyer.profile.pending == 0)
 T.release(buyer)
 assert(not city.plots[2].owner and not city.plots[2].model:FindFirstChild("Fixtures"))
 print("Plot distance, owner, first purchase, collection and release passed")
+
+-- Rebuild the same player's slots through the actual owner prompts. Never touch a live DataStore.
+local kitInfo=use("ResidenceCatalog")
+local function checkResidence(s)
+    local group=s.house
+    local tier=s.residence.Floor
+    assert(group.Parent==s.fixtures and #group:GetChildren()==13 and group:GetAttribute("Stage")==tier)
+    local parts, triangles=0,0
+    for slot,rank in pairs(s.residence) do
+        local model=group[slot]
+        local mesh=model[slot..rank]
+        assert(mesh and mesh.MeshId==kit[mesh.Name].MeshId and mesh.Anchored and not mesh.CanCollide)
+        assert(mesh.CFrame.LookVector:Dot(model.WorldPivot.LookVector)<-.999,mesh.Name.." import orientation")
+        assert(mesh:FindFirstChildOfClass("SurfaceAppearance").ColorMap~="")
+        triangles+=kitInfo.assets[mesh.Name].triangles
+        if slot=="Studio" then
+            assert(model.Interaction:FindFirstChildOfClass("ProximityPrompt"):GetAttribute("Menu")=="Studio")
+        end
+        for _,p in ipairs(model:GetChildren()) do
+            if p:IsA("BasePart") then
+                assert(p.Anchored and not p.CanTouch)
+                local v=s.plot.cf:PointToObjectSpace(p.CFrame.Position)
+                local basis=s.plot.cf:ToObjectSpace(p.CFrame)
+                local extents=basis.RightVector:Abs()*p.Size.X/2+basis.LookVector:Abs()*p.Size.Z/2+basis.UpVector:Abs()*p.Size.Y/2
+                assert(math.abs(v.X)+extents.X<47.5 and math.abs(v.Z)+extents.Z<44.6, p.Name.." exceeds plot")
+                if p:IsA("MeshPart") then parts+=1 end
+            end
+        end
+    end
+    assert(parts==13 and triangles<100000)
+    return triangles
+end
+local resident=session(209)
+resident.player.Character=char
+resident.profile.cash=cfg.MAX_CASH
+resident.push=function() T.refresh(resident) end
+T.claim(resident,city.plots[1])
+checkResidence(resident)
+local variants={}
+local function saveState()
+    return D.normalize(resident.profile)
+end
+for i,upgrade in ipairs(cfg.UPGRADES) do
+    local before=resident.profile.cash
+    local previous=resident.house[upgrade.slot]
+    local keep=resident.house[upgrade.slot=="Bed" and "Light" or "Bed"]
+    local lastPad=resident.pad
+    assert(resident.residence[upgrade.slot]==upgrade.tier-1)
+    root.CFrame=lastPad.part.CFrame
+    resident.timers.Buy=nil
+    press(lastPad,resident.player)
+    assert(resident.profile.cash==before-upgrade.price and resident.count==i)
+    assert(not lastPad.model.Parent and resident.residence[upgrade.slot]==upgrade.tier)
+    assert(previous~=resident.house[upgrade.slot] and resident.profile.owned[upgrade.id])
+    if upgrade.slot~="Floor" then assert(keep.Parent==resident.house) end
+    assert(not E.purchase(resident,upgrade.id))
+    local loaded=cfg.residence(saveState().owned)
+    for key,rank in pairs(resident.residence) do assert(loaded[key]==rank) end
+    checkResidence(resident)
+    if i%12==0 then
+        variants[i/12]=saveState()
+        for _,rank in pairs(resident.residence) do assert(rank==i/12+1) end
+    end
+end
+assert(not resident.pad and not resident.nextItem)
+local triangles=checkResidence(resident)
+local door=resident.house.Door
+local entrance=door.Interaction:FindFirstChildOfClass("ProximityPrompt")
+root.CFrame=resident.plot.cf*roblox.CFrame.new(0,4,37)
+hooks[entrance].Triggered(resident.player)
+assert(door.Door.CanCollide and entrance.ActionText=="Open", "out-of-range door")
+local lift={}
+for _,obj in ipairs(resident.house.Roof:GetDescendants()) do
+    if obj:IsA("ProximityPrompt") then lift[obj.ActionText]=obj end
+end
+local up,down=lift["Roof terrace"],lift.Gallery
+local beforeLift=root.CFrame
+hooks[up].Triggered(resident.player)
+assert(root.CFrame==beforeLift, "out-of-range lift")
+for _,pair in ipairs({{up,down},{down,up}}) do
+    root.CFrame=pair[1].Parent.CFrame
+    hooks[pair[1]].Triggered(resident.player)
+    assert((root.CFrame.Position-pair[2].Parent.CFrame.Position).Magnitude<4, "lift landing")
+end
+T.release(resident)
+local tenants={}
+local descendants=0
+for i,plot in ipairs(city.plots) do
+    local t=session(300+i)
+    t.profile=D.normalize(variants[4])
+    E.refresh(t)
+    T.claim(t,plot)
+    assert(t.residence.Floor==5 and not t.pad and t.plot.index==i and checkResidence(t)==triangles)
+    descendants+=#t.fixtures:GetDescendants()
+    table.insert(tenants,t)
+end
+for _,t in ipairs(tenants) do T.release(t) end
+print("Verified 49 states, 8 simultaneous penthouses,",triangles,"triangles each,",descendants,"fixture instances total")
 
 local viewport = roblox.Vector2.new(1440, 900)
 local create = use("UI").new

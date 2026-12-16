@@ -16,6 +16,7 @@ end
 function E.refresh(s)
     local h = C.HYPE
     s.nextItem, s.count, s.base = E.progress(s.profile)
+    s.residence = C.residence(s.profile.owned)
     s.level = s.nextItem and s.nextItem.stage or #C.STAGES
     s.bonus = math.min(s.hype * h.income, h.cap)
     s.fanBonus = math.min(s.hype * h.fans, h.fanCap)

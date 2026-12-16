@@ -14,7 +14,7 @@ local function tycoon(a, p, w)
     local f = U.rect(p, 3, 4, w - 6, 156, U.card)
     U.gradient(f, U.card, U.ink, 28)
     U.line(f, U.violet, 2)
-    U.text(f, "P" .. s.plotIndex .. "   /   " .. string.upper(C.STAGES[s.level]), 18, 10, w - 47, 32, 23)
+    U.text(f, "P" .. s.plotIndex .. "   /   " .. string.upper(C.RESIDENCES[s.homeTier or 1]), 18, 10, w - 47, 32, 23)
     U.text(
         f,
         s.count .. " / " .. #C.UPGRADES .. " upgrades   •   " .. s.fame .. " fans",
@@ -34,7 +34,7 @@ local function tycoon(a, p, w)
     U.button(f, "GO TO VAULT", w - 172, 95, 148, 45, U.gold, function()
         a.travel("Vault")
     end)
-    U.text(p, "NEXT BUILD", 5, 178, w, 24, 16, U.lime)
+    U.text(p, item and ("NEXT   /   " .. (item.slot=="Floor" and "RESIDENCE" or string.upper(item.slot)) .. "    L" .. (item.tier-1) .. "  →  L" .. item.tier) or "SKY PENTHOUSE", 5, 178, w, 24, 16, U.gold)
     local b = U.rect(p, 3, 211, w - 6, 105, U.card)
     U.text(b, item and item.name or "Music Empire complete", 15, 10, w - 187, 34, 21)
     U.text(
@@ -50,7 +50,7 @@ local function tycoon(a, p, w)
     U.button(b, item and "FIND PAD" or "HOME", w - 164, 31, 141, 45, U.lime, function()
         a.travel(item and "Build" or "Home")
     end)
-    U.text(p, "Step on your glowing pad to build. Red means you need more cash.", 6, 322, w - 15, 44, 15, U.muted)
+    U.text(p, item and "Step on the sage pad to upgrade. Collect cash if the pad is rose." or "All rooms complete. Use the private lift upstairs to reach the roof.", 6, 322, w - 15, 44, 15, U.muted)
     U.button(p, "MY STUDIO", 6, 382, w / 2 - 13, 45, U.raised, function()
         a.travel("Home")
     end)
@@ -351,6 +351,11 @@ function ui.start(a)
                 camera.CameraType = Enum.CameraType.Custom
                 if player.Character then
                     camera.CameraSubject = player.Character:FindFirstChildOfClass("Humanoid")
+                    local hrp = player.Character:FindFirstChild("HumanoidRootPart")
+                    if hrp then
+                        local home = hrp.CFrame
+                        camera.CFrame = CFrame.lookAt(home * Vector3.new(0, 3.2, 13), home * Vector3.new(0, 2, -18))
+                    end
                 end
                 intro:Destroy()
                 hud.Visible = true

@@ -33,6 +33,16 @@ local colors = {
     spruce = "126B54",
     velvet = "7346A8",
     denim = "423A77",
+    ivory = "F5EDE3",
+    beige = "D4BBA3",
+    sage = "A8C39C",
+    rose = "ECA295",
+    natural = "A77D56",
+    limestone = "C5BEB4",
+    champagne = "C9A66B",
+    graphite = "353330",
+    smoke = "B5C9CA",
+    amber = "FFDCAD",
     lilac = "DCADFF",
 }
 for k, v in pairs(colors) do

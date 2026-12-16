@@ -1,0 +1,3192 @@
+<roblox version="4">
+  <Item class="Folder" referent="0">
+    <Properties>
+      <string name="Name">ResidenceKit</string>
+    </Properties>
+    <Item class="MeshPart" referent="1">
+      <Properties>
+        <string name="Name">Lounge3</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://107945580927665</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>11.050003</X>
+          <Y>7.154999</Y>
+          <Z>13.729996</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="2">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="3">
+      <Properties>
+        <string name="Name">Door4</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://114872336743873</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>6.9299927</X>
+          <Y>8.919998</Y>
+          <Z>0.67500305</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="4">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="5">
+      <Properties>
+        <string name="Name">Studio1</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://127812587349562</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>6.3399963</X>
+          <Y>5.3181</Y>
+          <Z>6.8899994</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="6">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="7">
+      <Properties>
+        <string name="Name">Studio3</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://87452647700963</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>11.7400055</X>
+          <Y>6.330002</Y>
+          <Z>7.5182037</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="8">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="9">
+      <Properties>
+        <string name="Name">Wall4</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://98225180197002</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>57</X>
+          <Y>24</Y>
+          <Z>0.8350067</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="10">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="11">
+      <Properties>
+        <string name="Name">Floor1</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://127671917500345</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>34.559998</X>
+          <Y>11.505005</Y>
+          <Z>32.2175</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="12">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="13">
+      <Properties>
+        <string name="Name">Decor2</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://101951372696384</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>4.630005</X>
+          <Y>2.6020966</Y>
+          <Z>1.5440979</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="14">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="15">
+      <Properties>
+        <string name="Name">Bed3</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://116066334694808</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>14.360001</X>
+          <Y>4.5399933</Y>
+          <Z>11.3849945</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="16">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="17">
+      <Properties>
+        <string name="Name">Kitchen1</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://73724932254869</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>6.600006</X>
+          <Y>4.753998</Y>
+          <Z>3.5299988</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="18">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="19">
+      <Properties>
+        <string name="Name">Door3</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://122295607282917</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>6.9299927</X>
+          <Y>8.919998</Y>
+          <Z>0.67500305</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="20">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="21">
+      <Properties>
+        <string name="Name">Window3</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://128522273995001</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>34.5</X>
+          <Y>13</Y>
+          <Z>1.2200012</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="22">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="23">
+      <Properties>
+        <string name="Name">Terrace1</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://135887825785414</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>2.2536926</X>
+          <Y>3.7355042</Y>
+          <Z>2.3049927</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="24">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="25">
+      <Properties>
+        <string name="Name">Door2</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://86687745173699</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>6.9299927</X>
+          <Y>8.919998</Y>
+          <Z>0.67500305</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="26">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="27">
+      <Properties>
+        <string name="Name">Bed2</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://101645987120838</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>5.7877045</X>
+          <Y>4.5399933</Y>
+          <Z>9.089996</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="28">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="29">
+      <Properties>
+        <string name="Name">Wall3</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://77324393985551</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>49</X>
+          <Y>13</Y>
+          <Z>0.8350067</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="30">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="31">
+      <Properties>
+        <string name="Name">Decor3</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://120532346720957</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>4.630005</X>
+          <Y>8.264999</Y>
+          <Z>1.5440979</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="32">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="33">
+      <Properties>
+        <string name="Name">Floor2</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://106357525646638</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>42</X>
+          <Y>14.699997</Y>
+          <Z>38.417496</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="34">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="35">
+      <Properties>
+        <string name="Name">Bath2</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://133870787560265</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>6.774994</X>
+          <Y>8</Y>
+          <Z>7.1100006</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="36">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="37">
+      <Properties>
+        <string name="Name">Studio2</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://84470778213838</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>8.350006</X>
+          <Y>6.330002</Y>
+          <Z>6.8899994</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="38">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="39">
+      <Properties>
+        <string name="Name">Window5</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://87410315740514</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>48.5</X>
+          <Y>26.220001</Y>
+          <Z>1.1000061</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="40">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="41">
+      <Properties>
+        <string name="Name">Decor4</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://119679316381614</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>9.850006</X>
+          <Y>9.5099945</Y>
+          <Z>2.2425995</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="42">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="43">
+      <Properties>
+        <string name="Name">Wall5</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://76872630675687</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>65</X>
+          <Y>26</Y>
+          <Z>0.8350067</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="44">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="45">
+      <Properties>
+        <string name="Name">Lounge1</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://70926393886127</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>6.419998</X>
+          <Y>3.8314972</Y>
+          <Z>4.0251007</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="46">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="47">
+      <Properties>
+        <string name="Name">Terrace2</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://108656514195412</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>8.553696</X>
+          <Y>3.725006</Y>
+          <Z>3.800003</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="48">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="49">
+      <Properties>
+        <string name="Name">Bed1</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://102113938728209</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>5.0686035</X>
+          <Y>1.9739075</Y>
+          <Z>8.039993</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="50">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="51">
+      <Properties>
+        <string name="Name">Light4</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://91993009656894</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>9.580002</X>
+          <Y>6.427002</Y>
+          <Z>8.5121</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="52">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="53">
+      <Properties>
+        <string name="Name">Studio5</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://82682963537180</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>18.930008</X>
+          <Y>9.649002</Y>
+          <Z>7.7481995</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="54">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="55">
+      <Properties>
+        <string name="Name">Floor4</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://117669716157569</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>60.5</X>
+          <Y>32.238205</Y>
+          <Z>54.317505</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="56">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="57">
+      <Properties>
+        <string name="Name">Light3</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://93111083024939</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>4.899994</X>
+          <Y>2.899994</Y>
+          <Z>4.899994</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="58">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="59">
+      <Properties>
+        <string name="Name">Bed4</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://114971284383062</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>15.660004</X>
+          <Y>5.919998</Y>
+          <Z>11.8650055</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="60">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="61">
+      <Properties>
+        <string name="Name">Bath4</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://106323526275300</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>14.975006</X>
+          <Y>8</Y>
+          <Z>9.494995</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="62">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="63">
+      <Properties>
+        <string name="Name">Kitchen5</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://133232768493832</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>19</X>
+          <Y>8.041107</Y>
+          <Z>13.865799</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="64">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="65">
+      <Properties>
+        <string name="Name">Roof1</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://89460223852333</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>33.90001</X>
+          <Y>0.5399933</Y>
+          <Z>25.149994</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="66">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="67">
+      <Properties>
+        <string name="Name">Decor5</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://71982343605039</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>15.7017975</X>
+          <Y>9.5099945</Y>
+          <Z>5.2572937</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="68">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="69">
+      <Properties>
+        <string name="Name">Window1</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://114640831086043</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>18.5</X>
+          <Y>10</Y>
+          <Z>0.6799927</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="70">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="71">
+      <Properties>
+        <string name="Name">Roof3</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://107733934706769</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>51.90001</X>
+          <Y>0.6499939</Y>
+          <Z>36.15001</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="72">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="73">
+      <Properties>
+        <string name="Name">Door1</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://116417328349759</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>6.9299927</X>
+          <Y>8.919998</Y>
+          <Z>0.67500305</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="74">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="75">
+      <Properties>
+        <string name="Name">Bath3</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://122055237296424</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>10.875</X>
+          <Y>8</Y>
+          <Z>7.1100006</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="76">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="77">
+      <Properties>
+        <string name="Name">Roof2</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://92175029974683</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>41.90001</X>
+          <Y>0.5399933</Y>
+          <Z>30.149994</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="78">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="79">
+      <Properties>
+        <string name="Name">Window4</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://137887665573748</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>41.5</X>
+          <Y>24.220001</Y>
+          <Z>1.1000061</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="80">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="81">
+      <Properties>
+        <string name="Name">Decor1</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://75963334314348</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>2.8634033</X>
+          <Y>7.6399994</Y>
+          <Z>2.4743958</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="82">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="83">
+      <Properties>
+        <string name="Name">Wall1</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://134049700955380</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>31</X>
+          <Y>10</Y>
+          <Z>0.6549988</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="84">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="85">
+      <Properties>
+        <string name="Name">Terrace5</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://109880002938763</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>20.180008</X>
+          <Y>9.320007</Y>
+          <Z>11.181198</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="86">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="87">
+      <Properties>
+        <string name="Name">Door5</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://93881195482181</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>6.9299927</X>
+          <Y>8.919998</Y>
+          <Z>0.67500305</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="88">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="89">
+      <Properties>
+        <string name="Name">Terrace4</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://97707319993248</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>18.188202</X>
+          <Y>6.328293</Y>
+          <Z>9.031204</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="90">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="91">
+      <Properties>
+        <string name="Name">Light5</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://107150319282264</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>11.309998</X>
+          <Y>8.557007</Y>
+          <Z>9.590393</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="92">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="93">
+      <Properties>
+        <string name="Name">Lounge5</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://109946981995713</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>15.883896</X>
+          <Y>7.154999</Y>
+          <Z>19.148804</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="94">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="95">
+      <Properties>
+        <string name="Name">Bed5</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://97781017900943</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>17.899994</X>
+          <Y>8</Y>
+          <Z>12.841003</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="96">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="97">
+      <Properties>
+        <string name="Name">Roof5</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://88468100507259</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>67.90001</X>
+          <Y>9.228394</Y>
+          <Z>42.15001</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="98">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="99">
+      <Properties>
+        <string name="Name">Bath5</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://103311082160105</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>17.274994</X>
+          <Y>8</Y>
+          <Z>9.9449005</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="100">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="101">
+      <Properties>
+        <string name="Name">Studio4</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://138520130756272</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>14.399994</X>
+          <Y>9.600006</Y>
+          <Z>7.7481995</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="102">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="103">
+      <Properties>
+        <string name="Name">Roof4</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://114315486203252</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>59.90001</X>
+          <Y>0.6499939</Y>
+          <Z>40.15001</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="104">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="105">
+      <Properties>
+        <string name="Name">Kitchen4</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://93829962460944</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>16</X>
+          <Y>8.029999</Y>
+          <Z>3.5299988</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="106">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="107">
+      <Properties>
+        <string name="Name">Light2</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://127787372130931</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>4.0599976</X>
+          <Y>0.69000244</Y>
+          <Z>4.0599976</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="108">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="109">
+      <Properties>
+        <string name="Name">Terrace3</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://93955709422566</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>11.25</X>
+          <Y>4.775696</Y>
+          <Z>4.190399</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="110">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="111">
+      <Properties>
+        <string name="Name">Window2</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://78173651194892</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>25.5</X>
+          <Y>11</Y>
+          <Z>0.6799927</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="112">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="113">
+      <Properties>
+        <string name="Name">Lounge4</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://101601631778431</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>14.733902</X>
+          <Y>7.154999</Y>
+          <Z>18.648804</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="114">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="115">
+      <Properties>
+        <string name="Name">Floor5</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://137288051128651</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>70</X>
+          <Y>37.229996</Y>
+          <Z>59.0775</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="116">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="117">
+      <Properties>
+        <string name="Name">Kitchen2</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://136134272787123</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>10</X>
+          <Y>7.2400055</Y>
+          <Z>3.5299988</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="118">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="119">
+      <Properties>
+        <string name="Name">Lounge2</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://111200295483313</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>8.699997</X>
+          <Y>3.9264984</Y>
+          <Z>9.410095</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="120">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="121">
+      <Properties>
+        <string name="Name">Bath1</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://78127643238012</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>2.2299957</X>
+          <Y>3.7299957</Y>
+          <Z>3.2149963</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="122">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="123">
+      <Properties>
+        <string name="Name">Floor3</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://115880121597509</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>52</X>
+          <Y>21.11</Y>
+          <Z>46.7975</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="124">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="125">
+      <Properties>
+        <string name="Name">Light1</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://72593791213931</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>0.88720703</X>
+          <Y>3.6049957</Y>
+          <Z>0.88720703</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="126">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="127">
+      <Properties>
+        <string name="Name">Wall2</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://94719465156348</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>39</X>
+          <Y>11</Y>
+          <Z>0.71499634</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="128">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="MeshPart" referent="129">
+      <Properties>
+        <string name="Name">Kitchen3</string>
+        <bool name="Anchored">true</bool>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>0</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanQuery">false</bool>
+        <bool name="CanTouch">false</bool>
+        <Color3uint8 name="Color3uint8">16777215</Color3uint8>
+        <Content name="MeshContent">
+          <uri>rbxassetid://119122137745973</uri>
+        </Content>
+        <Vector3 name="size">
+          <X>13</X>
+          <Y>8.029999</Y>
+          <Z>3.5299988</Z>
+        </Vector3>
+      </Properties>
+      <Item class="SurfaceAppearance" referent="130">
+        <Properties>
+          <string name="Name">SurfaceAppearance</string>
+          <Content name="ColorMapContent">
+            <uri>rbxassetid://102196794911683</uri>
+          </Content>
+          <Content name="MetalnessMapContent">
+            <uri>rbxassetid://131900306564603</uri>
+          </Content>
+          <Content name="NormalMapContent">
+            <uri>rbxassetid://127296707821480</uri>
+          </Content>
+          <Content name="RoughnessMapContent">
+            <uri>rbxassetid://103699540244353</uri>
+          </Content>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+</roblox>

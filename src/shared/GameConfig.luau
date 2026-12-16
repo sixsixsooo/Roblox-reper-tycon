@@ -117,21 +117,55 @@ local catalog = {
     },
 }
 Config.UPGRADES = {}
+-- One progression ledger. Existing owned IDs, costs, fame, income and six-purchase
+-- career milestones are stable. Every twelve purchases improve all twelve slots.
+Config.RESIDENCES = {"Starter Corner", "Small Studio", "Modern Apartment", "Luxury Loft", "Sky Penthouse"}
+local order = {"Floor","Window","Wall","Door","Bed","Studio","Light","Kitchen","Bath","Lounge","Decor","Terrace"}
+local first = {"Bed","Studio","Floor","Window","Wall","Door","Light","Kitchen","Bath","Lounge","Decor","Terrace"}
+local titles = {
+    Bed={"Single bed","Double bed","Upholstered bed","King suite"},
+    Lounge={"Loveseat","Lounge & TV","Corner lounge","Modular lounge"},
+    Kitchen={"Kitchenette","Fitted kitchen","Chef's kitchen","Marble island"},
+    Studio={"PC & microphone","MIDI studio","Mixing studio","Producer suite"},
+    Light={"Ceiling lamp","Pendant light","Twin rings","Chandelier"},
+    Window={"Wide window","Picture window","Full glazing","Panorama"},
+    Wall={"Painted walls","Plaster panels","Oak slats","Marble & oak"},
+    Bath={"Washroom","Glass shower","Private spa","Luxury bath"},
+    Decor={"Books & plants","Gallery wall","Display shelf","Platinum gallery"},
+    Door={"Oak door","Modern door","Brass entry","Smart door"},
+    Terrace={"Bistro set","Patio lounge","Outdoor sofa","Terrace suite"},
+}
+function Config.residence(owned)
+    local levels = {}
+    for _, slot in ipairs(order) do levels[slot] = 1 end
+    for _, item in ipairs(Config.UPGRADES) do
+        if owned[item.id] then
+            levels[item.slot] = math.max(levels[item.slot],item.tier)
+        end
+    end
+    levels.Roof = levels.Floor
+    return levels
+end
 for stage, rows in ipairs(catalog) do
     local x, z = unpack(bays[stage])
     for n, row in ipairs(rows) do
         local prior = Config.UPGRADES[#Config.UPGRADES]
+        local index = #Config.UPGRADES
+        local tier = math.floor(index/#order)+2
+        local slot = (tier==2 and first or order)[index%#order+1]
         table.insert(Config.UPGRADES, {
             id = row[1],
-            name = row[2],
+            slot = slot,
+            tier = tier,
+            name = slot=="Floor" and Config.RESIDENCES[tier] or titles[slot][tier-1],
             price = math.round(row[3] * Config.STAGE_COST[stage]),
             income = row[4],
             fame = math.ceil(row[4] ^ 0.79),
             x = x + row[5],
             z = z + row[6],
             stage = stage,
-            padX = x + (n % 2 == 1 and -5 or 5),
-            padZ = z + 9.4,
+            padX = n % 2 == 1 and -4.8 or 5,
+            padZ = 27,
             requires = prior and prior.id,
             complete = n == #rows,
         })

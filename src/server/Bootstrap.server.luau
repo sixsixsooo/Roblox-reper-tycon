@@ -46,6 +46,7 @@ local function snapshot(s)
         fame = s.fans,
         count = s.count,
         level = s.level,
+        homeTier = s.residence.Floor,
         nextIndex = s.nextItem and s.nextIndex or 0,
         tracks = #p.trackIds,
         plotIndex = s.plot.index,
@@ -166,11 +167,14 @@ local function join(player)
     push(s)
     task.spawn(updateHype, s)
     task.spawn(vip, s)
-    player.CharacterAdded:Connect(function(char)
-        if char:WaitForChild("HumanoidRootPart", 8) and not s.closing then
+    local function sendHome(char)
+        if char:WaitForChild("HumanoidRootPart", 8) and not s.closing and player.Character == char then
             T.travel(s, "Home")
         end
-    end)
+    end
+    player.CharacterAdded:Connect(sendHome)
+    -- The avatar may already have spawned while the profile lease was loading.
+    if player.Character then task.defer(sendHome,player.Character) end
 end
 local function leave(player)
     local s = sessions[player]

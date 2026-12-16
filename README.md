@@ -6,7 +6,7 @@ This folder is the local source project. The Roblox experience and its published
 
 1. For normal development, open the private staging Start Place `129107090284026` (Universe `10787527407`) in Roblox Studio. The production Start Place is `94522988971929` (Universe `10787510723`).
 2. The Rojo 7.7.1 CLI is installed at `%LOCALAPPDATA%/Programs/Rojo/rojo.exe`.
-3. The staging Rojo server runs from this directory on `localhost:34872`; if it is stopped, run `rojo serve default.project.json` in a new terminal.
+3. If the staging Rojo server is stopped, run `rojo serve default.project.json` from this directory. Leave the terminal open while connected to `localhost:34872`. Stop it with Ctrl+C.
 4. Open the Rojo plugin in Studio and select Connect. The plugin should be version 7.x.
 
 Rojo manages scripts in `src/shared`, `src/server`, and `src/client`. Other objects in the place are preserved during sync. `default.project.json` permits sync only to staging Place `129107090284026`. Use `production.project.json` explicitly for a reviewed production release; its `servePlaceIds` permits only production Place `94522988971929`. Keep these two experience windows clearly distinguished before connecting or publishing.
@@ -19,6 +19,16 @@ Rojo manages scripts in `src/shared`, `src/server`, and `src/client`. Other obje
 - Promotion costs 2,500 in-game cash for one hour. Eligible listeners receive 150 for any rating. Inventory shows the current free drop odds. Time rewards unlock every ten minutes. Building milestones have fixed rewards.
 - Live studio performances: an owner can play a published beat for nearby players. Eligible players can use Roblox's built-in proximity voice chat to rap together. The game does not record or store microphone audio.
 - Optional VIP Studio pass (base price 99 Robux, +25% cash income) and 10,000 Cash developer product (base price 49 Robux). Both are configured for this experience in Creator Hub; purchases are fulfilled by the server. Managed Pricing is enabled, so the checkout price can differ by region.
+
+## Player residences
+
+The 48 existing purchases raise twelve categories from level 1 to 5. The third, thirteenth, twenty-fifth and thirty-seventh purchases expand the house. The eight career levels still determine rewards. Use E by the entrance, workstation or penthouse lift. The lift connects the gallery to the roof.
+
+Staging already has the imported `ServerStorage/ResidenceKit`. Leave it there. Code changes sync through Rojo. Stop and restart Play to rebuild the houses. The local build includes the same mesh and PBR references through `src/server/ResidenceKit.rbxmx`. No new uploads are needed to play. Publishing a place is a separate step.
+
+For a new art revision only, run Blender from the repository root with `--background --factory-startup --python tools/residence/generate_assets.py`, then repeat with `tools/residence/preview.py`. Keep the cache. Review the changed renders. Import the verified GLB with its materials as one model named `ResidenceKit` in a private Studio copy. Keep a single active source kit in ServerStorage. Download a copy and run `lune run tools/residence/import.luau "copy.rbxl"` to extract verified asset references. Confirm scale, orientation, materials and access in Staging before distribution.
+
+For QA only, temporarily sync **one** of `tools/residence/studio-check.luau` or `tools/residence/walkthrough.luau` as `src/server/ResidenceQA.server.luau`. The first uses a synthetic profile. The second requires a solo Studio session with a saved Sky Penthouse. Click Play in the game and use E at each stop. Stop Play and remove the temporary copy before building.
 
 ## Audio setup
 

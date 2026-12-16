@@ -4,3 +4,8 @@
 .vscode/
 .idea/
 *.log
+*.blend1
+__pycache__/
+assets/residence/cache/
+assets/residence/qa/
+*.tmp.rbxl

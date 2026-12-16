@@ -411,8 +411,8 @@ local function plot(root, cf, index)
     border.Thickness = 5
     border.Color = G.colors.lime
     for _, s in ipairs(sides) do
-        g:box("Trim", 47.7 * s, 0.7, 0, 0.48, 0.4, 90, "lime", M.Neon)
-        g:box("Trim", 0, 0.7, 44.7 * s, 96, 0.4, 0.48, "lime", M.Neon)
+        g:box("Trim", 47.7 * s, 0.7, 0, 0.48, 0.4, 90, "champagne", M.Metal)
+        g:box("Trim", 0, 0.7, 44.7 * s, 96, 0.4, 0.48, "champagne", M.Metal)
         palm(g:at(44 * s, 0.6, -40), 1.07)
         lamp(g:at(44 * s, 0.6, 41))
         for _, z in ipairs({ -21, 8, 31 }) do
@@ -420,11 +420,13 @@ local function plot(root, cf, index)
             g:box("Cap", s * 46.5, 2.75, z, 1.23, 0.43, 1.23, "warm", M.Neon)
         end
         planter(g:at(28 * s, 0, 48), 30)
-        g:box("Gate", s * 11.5, 5, 44, 1, 10, 1.5, "ink", M.Metal, true)
+        g:box("Gate", s * 11.5, 1.82, 44, 1.25, 3.64, 1.5, "graphite", M.Metal, true)
+        g:box("GateLight", s * 11.5, 3.71, 44, 1.28, 0.18, 1.53, "amber", M.Neon)
     end
-    g:box("Arch", 0, 10, 44, 25, 4, 1.8, "plum", M.Metal)
-    g:box("Strip", 0, 12, 44, 25, 0.35, 2, "pink", M.Neon)
-    local owner = g:sign("P" .. index .. "   •   AVAILABLE", 0, 10, 45, 24, 3.6)
+    -- Keep the home camera sight line clear. Face the street beside the entry.
+    g:box("Plaque", 25, 3.65, 43, 23, 7.3, 1.16, "limestone", M.Marble, true)
+    g:box("Strip", 25, 7.32, 43, 23.2, 0.15, 1.32, "champagne", M.Metal)
+    local owner = g:sign("P" .. index .. "   •   AVAILABLE", 25, 4.78, 43.66, 22.35, 3.6, "ivory", "graphite")
     return { model = g.model, ownerLabel = owner, cf = cf * CF(0, 0.7, 0), index = index, floor = floor, sign = surface }
 end
 
