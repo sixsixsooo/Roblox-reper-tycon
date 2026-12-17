@@ -1,0 +1,41 @@
+{
+  "maps": {
+    "ColorMap": "rbxassetid://85361864404346",
+    "MetalnessMap": "rbxassetid://124322204573923",
+    "NormalMap": "rbxassetid://90891757195953",
+    "RoughnessMap": "rbxassetid://117680320807306"
+  },
+  "meshes": {
+    "Agave": "rbxassetid://120552987174700",
+    "Bench": "rbxassetid://86977479182997",
+    "Bend": "rbxassetid://139284313891103",
+    "Bloom": "rbxassetid://116801050299494",
+    "Bollard": "rbxassetid://127953605793022",
+    "Boutique": "rbxassetid://76570164543612",
+    "Crossing": "rbxassetid://97162264123433",
+    "CrownPool": "rbxassetid://84109833189039",
+    "Curb": "rbxassetid://98046280967396",
+    "Hedge": "rbxassetid://110990291753200",
+    "Lamp": "rbxassetid://81814324822197",
+    "Palm": "rbxassetid://92289889091639",
+    "PalmLean": "rbxassetid://109035515561443",
+    "Path": "rbxassetid://133450803183594",
+    "Paving": "rbxassetid://131318945498082",
+    "Pergola": "rbxassetid://122903941222079",
+    "PlotSign": "rbxassetid://108438430922755",
+    "Podium": "rbxassetid://80079793157070",
+    "Pool": "rbxassetid://135898530477314",
+    "Records": "rbxassetid://107496180220769",
+    "Road": "rbxassetid://74426887366269",
+    "Scrub": "rbxassetid://137052753434458",
+    "Spillway": "rbxassetid://131294558300913",
+    "Stage": "rbxassetid://71493008643981",
+    "StudioDeck": "rbxassetid://117837528714819",
+    "TalentHub": "rbxassetid://114211508103817",
+    "Tower1": "rbxassetid://107975181423568",
+    "Tower2": "rbxassetid://104466847528889",
+    "Tower3": "rbxassetid://110262415698614",
+    "Tower4": "rbxassetid://107583060060756"
+  },
+  "version": "9143231f0c64a7"
+}

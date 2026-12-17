@@ -27,6 +27,13 @@ local city = Map.build(workspace, game:GetService("Lighting"))
 Live.setup(city.plots)
 local sessions, joining = {}, {}
 local shutdown = false
+local boardInitialised=false
+local function displayTracks(list)
+    for i,row in ipairs(city.tracks) do
+        local t=list[i]
+        row.Text="#"..i.."   "..(t and (t.title.."   /   "..t.authorName) or "—")
+    end
+end
 
 local function snapshot(s)
     local p = s.profile
@@ -47,6 +54,7 @@ local function snapshot(s)
         count = s.count,
         level = s.level,
         homeTier = s.residence.Floor,
+        nextGarden = s.nextGarden,
         nextIndex = s.nextItem and s.nextIndex or 0,
         tracks = #p.trackIds,
         plotIndex = s.plot.index,
@@ -167,9 +175,16 @@ local function join(player)
     push(s)
     task.spawn(updateHype, s)
     task.spawn(vip, s)
+    if not boardInitialised and not s.volatile then
+        boardInitialised=true
+        task.spawn(function()
+            local ok,headlines=pcall(Chart.headlines,#city.tracks)
+            if ok then displayTracks(headlines) else boardInitialised=false end
+        end)
+    end
     local function sendHome(char)
         if char:WaitForChild("HumanoidRootPart", 8) and not s.closing and player.Character == char then
-            T.travel(s, "Home")
+            T.travel(s, "Plaza")
         end
     end
     player.CharacterAdded:Connect(sendHome)
@@ -195,7 +210,7 @@ end
 
 local handlers = {
     travel = function(s, target)
-        if target == "Home" or target == "Vault" or target == "Plaza" or target == "Build" then
+        if type(target)=="string" and table.find({"Home","Vault","Plaza","Build","Garden","TalentHub","Records","Stage","Boutique"},target) then
             T.travel(s, target)
         end
     end,
@@ -268,6 +283,9 @@ query.OnServerInvoke = function(player, op)
     local ok, result = pcall(Chart.list, s, op)
     s.querying = false
     if ok then
+        if op=="top" and result and not s.volatile then
+            displayTracks(result)
+        end
         return result
     end
     warn("Chart lookup failed", result)

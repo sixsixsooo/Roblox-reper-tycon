@@ -9,3 +9,5 @@ __pycache__/
 assets/residence/cache/
 assets/residence/qa/
 *.tmp.rbxl
+assets/district/cache/
+assets/district/qa/

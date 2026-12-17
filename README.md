@@ -18,7 +18,15 @@ Rojo manages scripts in `src/shared`, `src/server`, and `src/client`. Other obje
 - Open Studio to make a 16-step beat with 4–48 hits, then release it to Charts. Players can vote once after eight seconds of playback, up to three tracks per artist. Four and five stars grant one and two HYPE respectively. HYPE caps the income multiplier at 3×. Top Artists aggregates the current top 24 tracks.
 - Promotion costs 2,500 in-game cash for one hour. Eligible listeners receive 150 for any rating. Inventory shows the current free drop odds. Time rewards unlock every ten minutes. Building milestones have fixed rewards.
 - Live studio performances: an owner can play a published beat for nearby players. Eligible players can use Roblox's built-in proximity voice chat to rap together. The game does not record or store microphone audio.
-- Optional VIP Studio pass (base price 99 Robux, +25% cash income) and 10,000 Cash developer product (base price 49 Robux). Both are configured for this experience in Creator Hub; purchases are fulfilled by the server. Managed Pricing is enabled, so the checkout price can differ by region.
+- Production offers the optional VIP Studio pass (+25% cash income) and 10,000 Cash developer product. The server handles fulfillment. See Studio testing for the separate Staging configuration.
+
+## Sunset Records District
+
+Start at the crown fountain. Open **Tycoon → District** for Talent Hub, Records, Event Stage or Shop. The latter three destinations place you within interaction range. Press E or tap the prompt. Talent Hub reserves five empty positions for future artists.
+
+The purchased floor determines the five outdoor stages. The optional Garden pad opens at stage 2 and sells four permanent cosmetic upgrades in order. Existing career and income rules stay the same. Stages 3–5 add one, two or three artist positions and an outdoor beat station.
+
+Keep the imported DistrictKit in ServerStorage alongside ResidenceKit. No extra import is needed for this revision. Standalone builds use the verified references in `src/server/DistrictKit.rbxmx`. For a future art revision, run Blender in background mode with `tools/district/generate_assets.py` and then `tools/district/preview.py`. Check the renders before copying DistrictCatalog.luau and MapConfig.luau from `assets/district` to `src/server`. If mesh data changed, import the updated GLB in Staging, download a place copy and run `lune run tools/residence/import.luau "copy.rbxl" district`. Check the revision against the district entry in ASSET_MANIFEST.json before building.
 
 ## Player residences
 

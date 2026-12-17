@@ -65,6 +65,8 @@ local function audit()
         assert(house.Studio.Interaction.ProximityPrompt:GetAttribute("Menu") == "Studio")
         assert(house.Door.Door.CanCollide and house.Door.Interaction.ProximityPrompt)
         local stage = session.residence.Floor
+        assert(session.landscape:GetAttribute("Stage")==stage)
+        assert(session.landscape:GetAttribute("ArtistCapacity")==math.max(0,stage-2))
         if stage >= 4 then
             local layout = catalog.layouts[stage]
             local start = layout.spots.Floor[2]
@@ -140,17 +142,28 @@ local function audit()
         ids += 1
     end
     assert(ids == 65 and not session.pad)
+    for i,offer in ipairs(C.LANDSCAPE) do
+        session.timers.Garden=nil
+        local before,rate=session.profile.cash,session.income
+        assert(session.nextGarden==i and session.gardenPad)
+        step(session.gardenPad)
+        assert(session.profile.cash==before-offer.price and session.income==rate,"garden pad "..i)
+        assert(session.landscape:FindFirstChild(offer.group) and not E.purchase(session,offer.id))
+    end
+    assert(not session.gardenPad)
     T.release(session)
     session.profile = D.normalize(session.profile)
     E.refresh(session)
     T.claim(session, plot)
     check()
     assert(session.residence.Floor == 5 and not session.nextItem and session.count == 48)
+    assert(not session.gardenPad)
+    for _,offer in ipairs(C.LANDSCAPE) do assert(session.landscape:FindFirstChild(offer.group)) end
     T.release(session)
     print(
         "[ResidenceQA] PASS",
         ids,
-        "IDs, PBR, collector, 48 touches, stairs, prompts, restored penthouse, streaming",
+        "IDs, PBR, collector, 48 + 4 garden touches, stairs, prompts, restored penthouse, streaming",
         workspace.StreamingEnabled
     )
 end

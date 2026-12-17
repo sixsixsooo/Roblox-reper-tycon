@@ -17,6 +17,13 @@ function E.refresh(s)
     local h = C.HYPE
     s.nextItem, s.count, s.base = E.progress(s.profile)
     s.residence = C.residence(s.profile.owned)
+    s.nextGarden = nil
+    for i, offer in ipairs(C.LANDSCAPE) do
+        if offer.tier <= s.residence.Floor and not s.profile.owned[offer.id] then
+            s.nextGarden = i
+            break
+        end
+    end
     s.level = s.nextItem and s.nextItem.stage or #C.STAGES
     s.bonus = math.min(s.hype * h.income, h.cap)
     s.fanBonus = math.min(s.hype * h.fans, h.fanCap)
@@ -26,7 +33,8 @@ end
 
 function E.purchase(s, id)
     local p = s.profile
-    local item = s.nextItem
+    local garden = C.LANDSCAPE[s.nextGarden]
+    local item = if garden and garden.id == id then garden else s.nextItem
     if not item or item.id ~= id or p.owned[id] or (item.requires and not p.owned[item.requires]) then
         return false
     end
@@ -35,7 +43,7 @@ function E.purchase(s, id)
     end
     p.cash -= item.price
     p.owned[id] = true
-    p.fame += item.fame
+    p.fame += item.fame or 0
     E.refresh(s)
     return true
 end

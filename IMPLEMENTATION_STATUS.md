@@ -1,3 +1,14 @@
+# Sunset Records District · 17 December 2026
+
+**Staging Play verified** · Rojo on 34872, place 129107090284026. Production untouched. Local backups are Tycoon-before-Sunset-0429869.rbxl and staging-district-import.rbxl. Use Rapper Tycoon.rbxl for the local preview. The synced city builds on Play.
+
+- **Blender** · Revision 9143231f0c64a7, District.blend, DistrictKit.glb and ten views in assets/district. Reviewed the four supplied boards. Reworked venue lettering, the hub apron, paving and lamp positions. Refreshed Plaza, Overview and Masterplan. Kept all 65 residence meshes.
+- **Import** · Owner imported the GLB. Verified 30 unique mesh IDs, bounds, orientation and four PBR maps against the downloaded place. Moved DistrictKit to ServerStorage. The Rojo kit uses the verified references in assets/district/roblox.json. No repeat upload needed.
+- **Gameplay** · Two rows of four 122 × 90 plots, a crown fountain, four public venues, five empty Hub sockets and event anchors. The existing floor determines outdoor stages and up to three artist positions. Four optional Garden purchases use the same owned table without changing career income. Use Tycoon → District to travel.
+- **Studio** · Checked spawn, all eight entrances, R6 access to all four venues, steps and stairs, vault, 48 home purchases, four Garden touches and restoration on a synthetic profile. Tested publish, listen, one accepted vote, duplicate rejection and +2 HYPE in memory. Opened Charts, Shop and Studio via E after correcting travel offsets. Started a saved track and previewed a step. Four audio samples loaded. One client displayed eight penthouses using seven temporary neighbors, 138 animated bands, 42 water beams and 29 podiums. Removed all temporary scripts from src. Clean Play preserved the completed home profile, cash and one track. No real purchases or live releases.
+- **Offline** · Rojo build, Luau compile and Lune tests passed for both kits, repeat generation, travel distances, profile compatibility, pad permissions, receipts, votes, eight fully built plots and seven panels at four sizes. Local QA helpers are outside the synced source tree.
+- **Open** · Test eight independent clients and real mobile performance. VIP remains disabled on Staging without a verified pass. Studio warns about the type of asset 203785492. Its ID is absent from both exported place XML checks and project sources. No critical game script errors observed. Confirm asset access in production before any requested release.
+
 # Player residences · 16 December 2026
 
 **Staging** · Rojo connected on port 34872 to place 129107090284026. Imported ResidenceKit moved into ServerStorage in edit mode. No production publication.

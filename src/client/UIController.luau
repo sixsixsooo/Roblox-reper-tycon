@@ -39,7 +39,7 @@ local function tycoon(a, p, w)
     U.text(b, item and item.name or "Music Empire complete", 15, 10, w - 187, 34, 21)
     U.text(
         b,
-        item and ("$" .. item.price .. "    •    +$" .. item.income .. "/s") or "All 48 upgrades owned",
+        item and ("$" .. U.money(item.price) .. "    •    +$" .. U.money(item.income) .. "/s") or "All 48 upgrades owned",
         15,
         52,
         w - 187,
@@ -51,11 +51,14 @@ local function tycoon(a, p, w)
         a.travel(item and "Build" or "Home")
     end)
     U.text(p, item and "Step on the sage pad to upgrade. Collect cash if the pad is rose." or "All rooms complete. Use the private lift upstairs to reach the roof.", 6, 322, w - 15, 44, 15, U.muted)
-    U.button(p, "MY STUDIO", 6, 382, w / 2 - 13, 45, U.raised, function()
+    U.button(p, "MY STUDIO", 6, 382, w / 3 - 13, 45, U.raised, function()
         a.travel("Home")
     end)
-    U.button(p, "SPAWN PLAZA", w / 2 + 4, 382, w / 2 - 13, 45, U.raised, function()
+    U.button(p, "SPAWN PLAZA", w / 3 + 6, 382, w / 3 - 13, 45, U.raised, function()
         a.travel("Plaza")
+    end)
+    U.button(p, "DISTRICT  ↓", 2*w / 3 + 6, 382, w / 3 - 13, 45, U.blue, function()
+        p.CanvasPosition=Vector2.new(0,p.AbsoluteCanvasSize.Y)
     end)
     U.text(
         p,
@@ -82,12 +85,26 @@ local function tycoon(a, p, w)
         16,
         U.blue
     )
+    local offer=C.LANDSCAPE[s.nextGarden]
+    if offer then
+        U.button(p,"GARDEN    /    "..string.upper(offer.name).."    •    $"..U.money(offer.price),6,520,w-13,43,U.gold,function()
+            a.travel("Garden")
+        end)
+    else
+        U.text(p,"Artist spaces   •   "..math.max(0,(s.homeTier or 1)-2),6,520,w-13,43,17,U.gold)
+    end
+    U.text(p,"SUNSET RECORDS DISTRICT",6,577,w-13,28,16,U.muted)
+    for i,link in ipairs({{"TALENT HUB","TalentHub"},{"RECORDS","Records"},{"EVENT STAGE","Stage"},{"SHOP","Boutique"}}) do
+        U.button(p,link[1],6+(i-1)%2*w/2,613+math.floor((i-1)/2)*54,w/2-13,45,U.raised,function()
+            a.travel(link[2])
+        end)
+    end
 end
 
 local function settings(a, p, w)
     for i, entry in ipairs({
         { "Samples & live beats", "music" },
-        { "Shop shimmer", "effects" },
+        { "District effects & shop shimmer", "effects" },
         { "Smooth counters", "smooth" },
     }) do
         local y = (i - 1) * 76
@@ -134,8 +151,8 @@ function ui.start(a)
     local camera = workspace.CurrentCamera
     local function introCamera()
         camera.CameraType = Enum.CameraType.Scriptable
-        camera.CFrame = CFrame.lookAt(Vector3.new(5, 29, 60), Vector3.new(-31, 18, -15))
-        camera.Focus = CFrame.new(0, 14, 0)
+        camera.CFrame = CFrame.lookAt(Vector3.new(22, 30, 70), Vector3.new(57, 10, -55))
+        camera.Focus = CFrame.new(0, 14, 22)
     end
     Run:BindToRenderStep("RapperIntro", Enum.RenderPriority.Camera.Value + 1, introCamera)
     local function close()
@@ -255,7 +272,7 @@ function ui.start(a)
             return
         end
         if
-            (a.page == "Tycoon" and (old.count ~= s.count or old.ratings ~= s.ratings))
+            (a.page == "Tycoon" and (old.count ~= s.count or old.ratings ~= s.ratings or old.nextGarden~=s.nextGarden))
             or (a.page == "Shop" and old.vip ~= s.vip)
             or (a.page == "Rewards" and (old.claims ~= s.claims or old.count ~= s.count or old.gearCount ~= s.gearCount))
             or (a.page == "Inventory" and (old.gearCount ~= s.gearCount or old.equipped ~= s.equipped or old.hype ~= s.hype))
@@ -354,14 +371,14 @@ function ui.start(a)
                     local hrp = player.Character:FindFirstChild("HumanoidRootPart")
                     if hrp then
                         local home = hrp.CFrame
-                        camera.CFrame = CFrame.lookAt(home * Vector3.new(0, 3.2, 13), home * Vector3.new(0, 2, -18))
+                        camera.CFrame = CFrame.lookAt(home * Vector3.new(0, 6.7, 17), home * Vector3.new(0, 0.7, -18))
                     end
                 end
                 intro:Destroy()
                 hud.Visible = true
                 shortcut.Visible = true
                 dock.Visible = true
-                a.travel("Home")
+                a.travel("Plaza")
                 if a.state.volatile then
                     a.notice("Practice session • progress stays here until exit")
                 end

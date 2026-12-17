@@ -89,7 +89,12 @@ def main():
         marker.write_text(stamp)
     data=dict(version=stamp,source=book.relative_to(root).as_posix(),package=prefab.relative_to(root).as_posix(),
         textures=sorted(p.relative_to(root).as_posix() for p in tex.glob('*.png')),units='stud',assets=specs,layouts=kit.layouts)
-    dump(root/'ASSET_MANIFEST.json',json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('},"','},\n"'))
+    # A residence rebuild must retain the independently imported city revision.
+    manifest=root/'ASSET_MANIFEST.json'
+    if manifest.exists():
+        district=json.loads(manifest.read_text(encoding='utf8')).get('district')
+        if district:data={'district':district,**data}
+    dump(manifest,json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('},"','},\n"'))
     dump(root/'src/server/ResidenceCatalog.luau','-- Generated from Blender. Local position, size and proxy volumes in studs.\nreturn {\nlayouts='+lua(list(kit.layouts.values()))+',\nassets={\n'+'\n'.join(k+'='+lua(v)+',' for k,v in specs.items())+'\n}}\n')
     note('GLB',prefab.stat().st_size,'blend',book.stat().st_size,'revision',stamp)
 if __name__=='__main__':

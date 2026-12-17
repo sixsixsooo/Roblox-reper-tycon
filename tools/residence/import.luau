@@ -1,12 +1,17 @@
--- Run with Lune on a Studio "Download a Copy" file after importing ResidenceKit.glb.
+-- lune run tools/residence/import.luau <Studio copy.rbxl> [district]
 local fs = require("@lune/fs")
 local r = require("@lune/roblox")
 local args = require("@lune/process").args
 local place = r.deserializePlace(fs.readFile(args[1]))
 local world = place:GetService("Workspace")
+assert(args[2]==nil or args[2]=="district","Unknown kit")
+local district=args[2]=="district"
+local nameKey=district and "DistrictKit" or "ResidenceKit"
+local base=district and "assets/district/" or "assets/residence/"
+local target=district and 30 or 65
 local kit = assert(
-    place:GetService("ServerStorage"):FindFirstChild("ResidenceKit") or world:FindFirstChild("ResidenceKit"),
-    "ResidenceKit missing in ServerStorage or Workspace"
+    place:GetService("ServerStorage"):FindFirstChild(nameKey) or world:FindFirstChild(nameKey),
+    nameKey.." missing in ServerStorage or Workspace"
 )
 local names = {}
 local count = 0
@@ -20,13 +25,14 @@ for _, p in ipairs(kit:GetDescendants()) do
                 print(sa.ColorMap, sa.NormalMap, sa.RoughnessMap, sa.MetalnessMap)
             end
         end
+        assert(not names[p.Name], "duplicate "..p.Name)
         names[p.Name] = p
     end
 end
 print("MeshParts", count, "Streaming", world.StreamingEnabled)
-local manifest = require("@lune/serde").decode("json", fs.readFile("ASSET_MANIFEST.json"))
+local manifest = require("@lune/serde").decode("json", fs.readFile(district and base.."manifest.json" or "ASSET_MANIFEST.json"))
 local folder = r.Instance.new("Folder")
-folder.Name = "ResidenceKit"
+folder.Name = nameKey
 local ids, used, maps = {}, {}, {}
 for name, desc in pairs(manifest.assets) do
     local original = assert(names[name], name)
@@ -56,13 +62,18 @@ for name, desc in pairs(manifest.assets) do
     surface.Parent = mesh
     mesh.Parent = folder
 end
-assert(count == 65 and #folder:GetChildren() == count)
+assert(count == target and #folder:GetChildren() == count)
+if district then
+    local span=names.TalentHub.CFrame.Position-names.Records.CFrame.Position
+    assert(math.abs(span.X-21)<.01 and math.abs(span.Z)<.01,"Check importer axes")
+end
 local data = r.serializeModel({ folder }, true)
 local roundtrip = r.deserializeModel(data)[1]
-assert(#roundtrip:GetChildren() == 65 and roundtrip.Floor5.MeshId == ids.Floor5)
-fs.writeFile("src/server/ResidenceKit.rbxmx", data)
+assert(#roundtrip:GetChildren() == target)
+for _,item in ipairs(roundtrip:GetChildren()) do assert(ids[item.Name]==item.MeshId) end
+fs.writeFile("src/server/"..nameKey..".rbxmx", data)
 fs.writeFile(
-    "assets/residence/roblox.json",
+    base.."roblox.json",
     require("@lune/serde").encode("json", { meshes = ids, maps = maps, version = manifest.version }, true)
 )
-print("Verified 65 unique IDs, scale, shared albedo, normal, roughness and metalness")
+print("Verified",target,"unique IDs, scale, shared albedo, normal, roughness and metalness")

@@ -1,4 +1,14 @@
 local Config = {}
+Config.DISTRICT_Y = 4.7
+Config.PLAZA_Z = 60
+Config.PODIUM_COLORS = {"F9EDBC","B673F6","F4BB55","49C9E5","FF65A8"}
+-- These optional outdoor purchases use the same owned table but do not gate career progression.
+Config.LANDSCAPE = {
+    {id="yard_flowers",name="Flower walk",group="FlowerWalk",tier=2,price=350},
+    {id="yard_seats",name="Artist garden",group="AcousticGarden",tier=3,price=6500},
+    {id="yard_sun",name="Sun deck",group="Sundeck",tier=4,price=95000},
+    {id="yard_palms",name="Palm court",group="PalmCourt",tier=5,price=1250000},
+}
 Config.STAGES = {
     "Bedroom Studio",
     "Garage Studio",

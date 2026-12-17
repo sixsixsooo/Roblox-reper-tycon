@@ -14,6 +14,26 @@ assert(not game:GetService("ServerScriptService"):FindFirstChild("ResidenceQA"),
 local kit = game:GetService("ServerScriptService"):FindFirstChild("ResidenceKit")
     or roblox.deserializeModel(fs.readFile("src/server/ResidenceKit.rbxmx"))[1]
 assert(#kit:GetChildren()==65)
+local server = game:GetService("ServerScriptService")
+assert(not server:FindFirstChild("DistrictQA") and not server:FindFirstChild("DistrictTour"))
+assert(not game:GetService("StarterPlayer"):FindFirstChild("DistrictQA",true))
+local district = server:FindFirstChild("DistrictKit")
+    or roblox.deserializeModel(fs.readFile("src/server/DistrictKit.rbxmx"))[1]
+local districtIds = serde.decode("json",fs.readFile("assets/district/roblox.json"))
+local districtInfo = serde.decode("json",fs.readFile("assets/district/manifest.json"))
+assert(districtInfo.version==districtIds.version and #district:GetChildren()==30)
+assert(manifest.district.version==districtIds.version and manifest.district.count==30)
+local seen={}
+for _,mesh in ipairs(district:GetChildren()) do
+    local sa=mesh:FindFirstChildOfClass("SurfaceAppearance")
+    assert(mesh.MeshId==districtIds.meshes[mesh.Name] and not seen[mesh.MeshId] and sa,mesh.Name)
+    seen[mesh.MeshId]=true
+    for k,id in pairs(districtIds.maps) do assert(sa[k]==id,k) end
+    assert((mesh.Size-roblox.Vector3.new(unpack(districtInfo.assets[mesh.Name].size))).Magnitude<.01,mesh.Name)
+end
+for _,name in ipairs({"MapConfig","DistrictCatalog"}) do
+    assert(fs.readFile("src/server/"..name..".luau"):gsub("\r","")==fs.readFile("assets/district/"..name..".luau"):gsub("\r",""),name)
+end
 local meshes = {}
 for _, piece in ipairs(kit:GetChildren()) do
     local sa=piece:FindFirstChildOfClass("SurfaceAppearance")
@@ -89,7 +109,7 @@ local function use(name)
             else "server/")
         .. name
         .. ".luau"
-    local names = setmetatable({ ResidenceKit=kit, FindFirstChild=function(self,k) return rawget(self,k) end }, {
+    local names = setmetatable({ ResidenceKit=kit, DistrictKit=district, FindFirstChild=function(self,k) return rawget(self,k) end }, {
         __index = function(_, k)
             return k
         end,
@@ -124,6 +144,21 @@ local first = map.build(world, lighting)
 local count = #first.root:GetDescendants()
 local city = map.build(world, lighting)
 assert(#city.root:GetDescendants() == count and #city.plots == 8)
+local roles,menus={},{}
+for _,obj in ipairs(city.root:GetDescendants()) do
+    local role=obj:GetAttribute("Role")
+    if role then roles[role]=(roles[role] or 0)+1 end
+    local menu=obj:GetAttribute("Menu")
+    if menu then menus[menu]=(menus[menu] or 0)+1 end
+end
+assert(roles.Talent==5 and roles.TalentInteraction==5 and roles.Event==5 and roles.LiveAudio==1)
+assert(menus.Studio==2 and menus.Shop==1 and menus.Charts==1)
+assert(city.spawn.CFrame.Position.Z==cfg.PLAZA_Z)
+assert(city.root.CrownPoolVenue.Basin.CanCollide and city.root.CrownPoolVenue.Crown.CanCollide)
+for i,plot in ipairs(city.plots) do
+    assert(plot.index==i and plot.cf.Position.X==(i<=4 and -125 or 125))
+    assert(plot.cf.Position.Z==((i-1)%4)*100-150 and plot.floor.Size.X==122 and plot.floor.Size.Z==90)
+end
 local ids = {}
 local full = roblox.Instance.new("Folder")
 for i, upgrade in ipairs(cfg.UPGRADES) do
@@ -370,6 +405,12 @@ resident.player.Character=char
 resident.profile.cash=cfg.MAX_CASH
 resident.push=function() T.refresh(resident) end
 T.claim(resident,city.plots[1])
+for venue,menu in pairs({Records="Charts",Boutique="Shop",Stage="Studio"}) do
+    local anchor=city.root[venue.."Venue"][menu.."Access"]
+    T.travel(resident,venue)
+    assert((root.CFrame.Position-anchor.CFrame.Position).Magnitude<=anchor.ProximityPrompt.MaxActivationDistance,venue)
+end
+assert(not resident.gardenPad and not E.purchase(resident,cfg.LANDSCAPE[1].id))
 checkResidence(resident)
 local variants={}
 local function saveState()
@@ -389,6 +430,8 @@ for i,upgrade in ipairs(cfg.UPGRADES) do
     assert(previous~=resident.house[upgrade.slot] and resident.profile.owned[upgrade.id])
     if upgrade.slot~="Floor" then assert(keep.Parent==resident.house) end
     assert(not E.purchase(resident,upgrade.id))
+    assert(resident.landscape:GetAttribute("Stage")==resident.residence.Floor)
+    assert(resident.landscape:GetAttribute("ArtistCapacity")==math.max(resident.residence.Floor-2,0))
     local loaded=cfg.residence(saveState().owned)
     for key,rank in pairs(resident.residence) do assert(loaded[key]==rank) end
     checkResidence(resident)
@@ -398,6 +441,23 @@ for i,upgrade in ipairs(cfg.UPGRADES) do
     end
 end
 assert(not resident.pad and not resident.nextItem)
+for i,offer in ipairs(cfg.LANDSCAPE) do
+    local pad=resident.gardenPad
+    local before,rate=resident.profile.cash,resident.income
+    assert(pad and resident.nextGarden==i)
+    resident.timers.Garden=nil
+    T.travel(resident,"Plaza")
+    press(pad,resident.player)
+    root.CFrame=pad.cf*roblox.CFrame.new(0,3,0)
+    press(pad,author.player)
+    assert(resident.profile.cash==before)
+    press(pad,resident.player)
+    assert(resident.profile.cash==before-offer.price and resident.income==rate and resident.count==48)
+    assert(not pad.model.Parent and resident.landscape:FindFirstChild(offer.group))
+    assert(not E.purchase(resident,offer.id))
+end
+variants[4]=saveState()
+assert(not resident.gardenPad)
 local triangles=checkResidence(resident)
 local door=resident.house.Door
 local entrance=door.Interaction:FindFirstChildOfClass("ProximityPrompt")
@@ -425,6 +485,8 @@ for i,plot in ipairs(city.plots) do
     t.profile=D.normalize(variants[4])
     E.refresh(t)
     T.claim(t,plot)
+    assert(not t.gardenPad and t.landscape:GetAttribute("ArtistCapacity")==3)
+    for _,offer in ipairs(cfg.LANDSCAPE) do assert(t.landscape:FindFirstChild(offer.group)) end
     assert(t.residence.Floor==5 and not t.pad and t.plot.index==i and checkResidence(t)==triangles)
     descendants+=#t.fixtures:GetDescendants()
     table.insert(tenants,t)

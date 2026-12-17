@@ -1,5 +1,7 @@
 local G = require(script.Parent.Geometry)
 local Residence = require(script.Parent.Residence)
+local Outdoors = require(script.Parent.PlotVisualService)
+local MapConfig = require(script.Parent.MapConfig)
 local E = require(script.Parent.EconomyService)
 local C = require(game.ReplicatedStorage.GameConfig)
 local sounds = require(game.ReplicatedStorage.SoundLibrary)
@@ -109,6 +111,33 @@ local function pad(s, name, cf, c, callback)
     return { model = g.model, part = p, ring = ring, text = txt, line = line, cf = cf }
 end
 
+local function gardenPad(s)
+    if s.gardenPad then
+        return
+    end
+    local offer = C.LANDSCAPE[s.nextGarden]
+    if not offer then
+        return
+    end
+    local cf = s.plot.cf * CF(32, 0, 28)
+    s.gardenPad = pad(s, "Garden", cf, "champagne", function()
+        if s.busy or C.LANDSCAPE[s.nextGarden] ~= offer then
+            return
+        end
+        if not E.purchase(s, offer.id) then
+            s.notify("Collect more cash at your vault")
+            return
+        end
+        s.gardenPad.model:Destroy()
+        s.gardenPad = nil
+        Outdoors.refresh(s, offer)
+        fx(s.fixtures, cf, "champagne")
+        s.notify(offer.name .. "   •   Courtyard upgraded")
+        gardenPad(s)
+        s.push()
+    end)
+    s.gardenPad.text.Text = ("GARDEN  •  OPTIONAL\n%s\n%s"):format(offer.name, cashText(offer.price))
+end
 local function buyPad(s)
     local item = s.nextItem
     if not item then
@@ -124,6 +153,10 @@ local function buyPad(s)
             return
         end
         Residence.update(s, item)
+        if item.slot == "Floor" then
+            Outdoors.refresh(s, item)
+            gardenPad(s)
+        end
         s.pad.model:Destroy()
         s.pad = nil
         fx(s.fixtures, cf, "champagne")
@@ -143,14 +176,18 @@ function T.refresh(s)
         return
     end
     s.collect.text.Text = "COLLECT CASH\n" .. cashText(s.profile.pending)
-    local padInfo = s.pad
-    if padInfo then
-        local c = if s.profile.cash >= s.nextItem.price then G.colors.sage else G.colors.rose
+    local function paint(padInfo, offer, color)
+        if not padInfo or not offer then
+            return
+        end
+        local c = if s.profile.cash >= offer.price then color else G.colors.rose
         padInfo.part.Color = c
         padInfo.ring.Color = c
         padInfo.text.TextColor3 = c
         padInfo.line.Color = c
     end
+    paint(s.pad, s.nextItem, G.colors.sage)
+    paint(s.gardenPad, C.LANDSCAPE[s.nextGarden], G.colors.champagne)
     s.plot.ownerLabel.Text = "P"
         .. s.plot.index
         .. "   •   "
@@ -170,23 +207,7 @@ function T.claim(s, plot)
     folder.Parent = plot.model
     s.fixtures = folder
     local plaza = G.new(folder, "Courtyard", plot.cf)
-    for i = -4, 4 do
-        plaza:box("Inlay", i * 10, -0.02, 0, 0.075, 0.06, 87, "beige")
-        plaza:box("Inlay", 0, -0.02, i * 10, 93, 0.06, 0.075, "beige")
-    end
-    plaza:box("Walkway", 0, 0.01, 32, 19, 0.15, 24, "ivory", Enum.Material.Marble)
-    for _, side in ipairs({ -1, 1 }) do
-        plaza:box("Edge", 9.4 * side, 0.12, 32, 0.16, 0.13, 24, "champagne", Enum.Material.Metal)
-        for z = 33, 39, 3 do
-            plaza:beam(V(0, 0.15, z), V(side * 1.9, 0.15, z + 1.2), 0.24, "champagne", Enum.Material.Metal, 0.08)
-        end
-        for _, z in ipairs({ -28, -5, 18, 35 }) do
-            local x = side * 39
-            plaza:box("Border", x, 0.68, z, 5, 1.36, 11, "ivory", Enum.Material.Marble, true)
-            plaza:box("Hedge", x, 1.58, z, 4.52, 0.68, 10.6, "sage", Enum.Material.Grass)
-            plaza:plant(x, 1.8, z, 1.1)
-        end
-    end
+    Outdoors.refresh(s)
     Residence.update(s)
     local vault = plaza:at(-19, 0, 21)
     vault:box("Vault", 0, 3.38, 0, 8.2, 6.76, 3.5, "natural", Enum.Material.Wood, true)
@@ -209,6 +230,7 @@ function T.claim(s, plot)
         end
     end)
     buyPad(s)
+    gardenPad(s)
     T.refresh(s)
 end
 
@@ -219,7 +241,14 @@ function T.travel(s, target)
     end
     local cf = s.plot.cf
     if target == "Plaza" then
-        cf = CF(0, 9, 24)
+        cf = CF(0, C.DISTRICT_Y + 4, C.PLAZA_Z)
+    elseif target == "Garden" then
+        cf *= CF(32, 4, 32.25)
+    elseif target == "TalentHub" or target == "Records" or target == "Stage" or target == "Boutique" then
+        local pos = MapConfig.venues[target]
+        -- Land in prompt range, with a clear view of the booth or shop entrance.
+        local offset = if target == "Stage" then 6 elseif target == "TalentHub" then 28 else 22
+        cf = CF(pos[1], C.DISTRICT_Y + (target == "Stage" and 7 or 4), pos[2] + offset)
     elseif target == "Vault" then
         cf *= CF(-19, 4, 28)
     elseif target == "Build" and s.nextItem then
@@ -234,13 +263,15 @@ function T.release(s)
     local plot = s.plot
     if plot and plot.owner == s then
         plot.owner = nil
-        plot.floor.Color = G.colors.lawn
+        plot.floor.Color = Color3.fromHex("79A365")
         plot.floor.Material = Enum.Material.Grass
         plot.sign.Enabled = true
         plot.ownerLabel.Text = "P" .. plot.index .. "   •   AVAILABLE"
         s.fixtures:Destroy()
         s.fixtures = nil
         s.house = nil
+        s.landscape = nil
+        s.gardenPad = nil
         s.pad = nil
         s.collect = nil
     end

@@ -12,6 +12,7 @@ local app = {
 }
 app.pages.Shop = require(script.Parent:WaitForChild("Shop"))
 require(script.Parent:WaitForChild("ResidenceFX"))(app)
+require(script.Parent:WaitForChild("DistrictFX"))(app)
 local initLab = require(script.Parent:WaitForChild("BeatLab"))
 initLab(app)
 local controller = require(script.Parent:WaitForChild("UIController"))

@@ -334,6 +334,19 @@ local function idsFor(s, mode)
     end
     return ids
 end
+-- The physical board only needs the top three public records. Looking at the
+-- board does not offer tracks for voting or touch a player's listening state.
+function Chart.headlines(limit)
+    local result={}
+    if Data.localOnly then return result end
+    local reader={volatile=false}
+    for _,id in ipairs(idsFor(reader,"top")) do
+        local track=Chart.get(reader,id)
+        if track then table.insert(result,track) end
+        if #result>=limit then break end
+    end
+    return result
+end
 function Chart.list(s, mode)
     if type(mode) ~= "string" or not (fields[mode] or mode == "mine" or mode == "artists") then
         return nil
